@@ -2,13 +2,13 @@
 <html lang="fr-CA">
     <head>
         <meta charset="utf-8"/>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abel&amp;family=Acme&amp;family=Alyamama&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap"/>
         <meta name="viewport" content="width=device-width, initial-scale=1"/>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&amp;display=swap"/>
-        <title>Contact et FAQ — Cozy Manchot</title>
+        <title>Contact — Cozy Manchot</title>
         <meta property="og:type" content="website"/>
         <meta name="twitter:card" content="summary_large_image"/>
-        <meta name="description" content="Écris-nous et trouve les réponses sur la livraison, les retours, l'entretien et les tailles."/>
-        <meta property="og:title" content="Contact et FAQ — Cozy Manchot"/>
+        <meta name="description" content="Contact us about a piece, an order, or your feedback."/>
+        <meta property="og:title" content="Contact — Cozy Manchot"/>
         <meta property="og:description" content="Une question? La colonie te répond."/>
         <link rel="preconnect" href="https://fonts.googleapis.com"/>
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>
@@ -32,7 +32,7 @@
                         <ellipse cx="40" cy="60" rx="5" ry="2.5" fill="var(--caramel)"></ellipse>
                     </svg><span class="logo-name">COZY MANCHOT</span></a>
                 <nav class="desktop-navigation" aria-label="Navigation principale">
-                    <a class="navigation-link" href="/past_pieces/">Vitrine</a><a class="navigation-link" href="/histoire/">Who we are</a><a class="navigation-link active-navigation-link" href="/contact/" aria-current="page">Contact</a>
+                    <a class="navigation-link" href="/past_pieces/">Past Pieces</a><a class="navigation-link" href="/histoire/">Who we are</a><a class="navigation-link active-navigation-link" href="/contact/" aria-current="page">Contact</a>
                 </nav>
                 <div class="header-actions">
                     <button class="menu-toggle" aria-label="Menu" aria-expanded="false" data-menu-toggle="" aria-controls="mobile-navigation">
@@ -45,20 +45,22 @@
                 </div>
             </div>
             <nav class="mobile-navigation" aria-label="Navigation mobile" id="mobile-navigation" hidden="">
-                <a href="/past_pieces/">Vitrine</a><a href="/histoire/">Who we are</a><a href="/contact/">Contact</a>
+                <a href="/past_pieces/">Past Pieces</a><a href="/histoire/">Who we are</a><a href="/contact/">Contact</a>
             </nav>
         </header>
         <!-- Page content -->
         <main id="main">
-            <div class="contact-page pinegrow-ui-helper-relative">
+            <div class="contact-page">
                 <section>
-                    <h1 class="page-title"></h1>
-                    <p class="feedback-title team-description" style="font-size: large;">A</p>
+                    <h1 class="page-title">Contact us</h1>
                     <p class="team-description">Your feedback is important to us</p>
                     <p class="team-description">Pour commander une pièce, écris-nous ici ou contacte-nous directement. Indique le produit et la taille souhaités. </p>
-                    <form id="message" class="contact-form" data-contact-form="">
-                        <label class="form-field"><span class="form-label">Nom</span><input name="name" autocomplete="name" required="" class="form-input"></label><label class="form-field"><span class="form-label">Courriel</span><input name="email" type="email" autocomplete="email" required="" class="form-input"></label><label class="form-field"><span class="form-label">Message</span><textarea name="message" required="" rows="5" class="form-input"></textarea></label><button class="button-primary">Prévisualiser le message</button>
+                    <form id="message" class="contact-form" data-contact-form="" data-contact-email="recipient@example.com">
+                        <label class="form-field"><span class="form-label">Subject</span><input type="text" name="subject" required="" class="form-input"></label>
+                        <label class="form-field"><span class="form-label">Message</span><textarea name="message" required="" rows="5" class="form-input"></textarea></label>
+                        <button type="submit" class="button-primary">Open email draft</button>
                     </form>
+                    <p class="muted-caption">This opens your email app. The recipient is currently an example address; no message is sent by this website.</p>
                     <div class="contact-success" data-contact-success="" role="status" hidden="">
                         <svg viewBox="0 0 64 64" class="success-penguin" aria-hidden="true">
                             <ellipse cx="32" cy="36" rx="20" ry="24" fill="var(--navy)"></ellipse>
@@ -105,7 +107,7 @@
                 </div>
                 <ul class="footer-navigation">
                     <li>
-                        <a class="footer-link" href="/past_pieces/">Vitrine</a>
+                        <a class="footer-link" href="/past_pieces/">Past Pieces</a>
                     </li>
                     <li>
                         <a class="footer-link" href="/histoire/">Who we are</a>

@@ -2,7 +2,7 @@
 
 Repository: https://github.com/cozymanchot/kasimentchaud
 
-Both branches contain the complete plain HTML website. The gallery is `vitrine/index.html`, and each product has its own `vitrine/<product-id>/index.html` page.
+Both branches contain the complete plain HTML website. The gallery is `past_pieces/index.html`, and each product has its own `past_pieces/<product-id>/index.html` page.
 
 | Editor | Git branch |
 | --- | --- |
