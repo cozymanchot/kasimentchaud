@@ -1380,7 +1380,7 @@ h4 {
 
 .story-intro {
     text-align: center;
-    max-width: 48rem;
+    max-width: 67rem;
     margin-inline: auto;
     padding-block: 5rem;
     padding-inline: 1.25rem;
@@ -1422,7 +1422,7 @@ h4 {
 
 @media (width >= 48rem) {
     .mission-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: minmax(0, 1fr);
     }
 }
 
@@ -1572,7 +1572,7 @@ h4 {
 
 @media (width >= 64rem) {
     .contact-page {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: minmax(0, 1fr);
     }
 }
 
