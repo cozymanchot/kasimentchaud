@@ -4,7 +4,13 @@ import { defineConfig } from "vite";
 
 const pages = globSync("**/*.html", {
   cwd: import.meta.dirname,
-  exclude: ["node_modules/**", "dist/**", ".output/**"],
+  exclude: [
+    "node_modules/**",
+    "dist/**",
+    ".output/**",
+    "_pgbackup/**",
+    "_pginfo/**",
+  ],
 });
 
 export default defineConfig({

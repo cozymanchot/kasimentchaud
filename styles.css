@@ -5,7 +5,7 @@
     --glacier: #a4d4df;
     --cream: #f1e8d8;
 
-    /* --font-sans: "DM Sans", system-ui, sans-serif */
+    --font-sans: "DM Sans", system-ui, sans-serif;
     --font-display: "Acme", sans-serif;
     --background: var(--beige);
     --foreground: var(--navy);
@@ -490,30 +490,6 @@ h4 {
     height: 1.5rem;
 }
 
-.knit-background {
-    background-image: radial-gradient(ellipse 6px 4px at 6px 4px, var(--caramel) 60%, transparent 62%),
-    radial-gradient(ellipse 6px 4px at 6px 12px, var(--navy) 60%, transparent 62%);
-}
-
-@supports (color: color-mix(in lab, red, red)) {
-    .knit-background {
-        background-image: radial-gradient(
-        ellipse 6px 4px at 6px 4px,
-        color-mix(in oklab, var(--caramel) 14%, transparent) 60%,
-        transparent 62%
-      ),
-      radial-gradient(
-        ellipse 6px 4px at 6px 12px,
-        color-mix(in oklab, var(--navy) 6%, transparent) 60%,
-        transparent 62%
-      );
-    }
-}
-
-.knit-background {
-    background-size: 12px 16px;
-}
-
 .hero-layout {
     align-items: center;
     gap: 3rem;
@@ -718,11 +694,19 @@ h4 {
     left: 1rem;
 }
 
-.hero-penguin {
-    width: 56%;
-    height: auto;
+.hero-logo {
     position: absolute;
-    inset: 22%;
+    inset: 8%;
+    overflow: hidden;
+}
+
+.hero-penguin {
+    height: 100%;
+    width: auto;
+    max-width: none;
+    position: absolute;
+    top: 0;
+    left: 18%;
 }
 
 .navy-section {
@@ -919,30 +903,6 @@ h4 {
     .process-background {
         background-color: color-mix(in oklab, var(--glacier) 50%, transparent);
     }
-}
-
-.process-background {
-    background-image: radial-gradient(ellipse 6px 4px at 6px 4px, var(--caramel) 60%, transparent 62%),
-    radial-gradient(ellipse 6px 4px at 6px 12px, var(--navy) 60%, transparent 62%);
-}
-
-@supports (color: color-mix(in lab, red, red)) {
-    .process-background {
-        background-image: radial-gradient(
-        ellipse 6px 4px at 6px 4px,
-        color-mix(in oklab, var(--caramel) 14%, transparent) 60%,
-        transparent 62%
-      ),
-      radial-gradient(
-        ellipse 6px 4px at 6px 12px,
-        color-mix(in oklab, var(--navy) 6%, transparent) 60%,
-        transparent 62%
-      );
-    }
-}
-
-.process-background {
-    background-size: 12px 16px;
 }
 
 .centered-section-title {
@@ -1367,7 +1327,7 @@ h4 {
 
 .story-intro {
     text-align: center;
-    max-width: 48rem;
+    max-width: 67rem;
     margin-inline: auto;
     padding-block: 5rem;
     padding-inline: 1.25rem;
@@ -1409,7 +1369,7 @@ h4 {
 
 @media (width >= 48rem) {
     .mission-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: minmax(0, 1fr);
     }
 }
 
@@ -1437,13 +1397,6 @@ h4 {
     box-shadow: var(--shadow-soft);
     border-radius: calc(1.5rem + 12px);
     padding: 2rem;
-}
-
-.story-process-section {
-    padding-inline: 1.25rem;
-    max-width: 72rem;
-    margin-inline: auto;
-    padding-bottom: 4rem;
 }
 
 .story-process-grid {
@@ -1566,7 +1519,7 @@ h4 {
 
 @media (width >= 64rem) {
     .contact-page {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: minmax(0, 1fr);
     }
 }
 
@@ -2055,4 +2008,11 @@ h4 {
     margin-top: 1rem;
     font-family: var(--font-display);
     font-size: 1.5rem;
+}
+
+.story-process-section {
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+    padding-bottom: 4rem;
 }
