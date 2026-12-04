@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="fr-CA">
+<html lang="fr">
     <head>
         <meta charset="utf-8"/>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abel&amp;family=Acme&amp;family=Alyamama&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap"/>
         <meta name="viewport" content="width=device-width, initial-scale=1"/>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Acme&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap"/>
-        <title>Who we are — Cozy Manchot</title>
+        <title data-en="Who we are — Cozy Manchot">Qui sommes-nous — Cozy Manchot</title>
         <meta property="og:type" content="website"/>
         <meta name="twitter:card" content="summary_large_image"/>
-        <meta name="description" content="Des étudiants entrepreneurs québécois qui redonnent vie aux hoodies et couvertures de friperie."/>
-        <meta property="og:title" content="Who we are — Cozy Manchot"/>
-        <meta property="og:description" content="Réduire le gaspillage textile, un câlin à la fois."/>
+        <meta name="description" content="Des étudiants entrepreneurs québécois qui redonnent vie aux hoodies et couvertures de friperie." data-en-content="Student entrepreneurs from Quebec giving new life to thrift-store hoodies and blankets."/>
+        <meta property="og:title" content="Qui sommes-nous — Cozy Manchot" data-en-content="Who we are — Cozy Manchot"/>
+        <meta property="og:description" content="Réduire le gaspillage textile, un câlin à la fois." data-en-content="Reducing textile waste, one hug at a time."/>
         <link rel="preconnect" href="https://fonts.googleapis.com"/>
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>
         <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
@@ -17,11 +17,11 @@
         <script type="module" src="/site.js"></script>
     </head>
     <body data-page="histoire">
-        <a href="#main" class="skip-link">Aller au contenu</a>
+        <a href="#main" class="skip-link" data-en="Skip to content">Aller au contenu</a>
         <!-- Header and navigation -->
         <header class="site-header" id="site-header">
             <div class="header-layout">
-                <a class="site-logo" aria-label="Cozy Manchot, accueil" href="/"><svg viewBox="0 0 64 64" class="logo-penguin" aria-hidden="true">
+                <a class="site-logo" href="/" aria-label="Cozy Manchot, accueil" data-en-aria-label="Cozy Manchot, home"><svg viewBox="0 0 64 64" class="logo-penguin" aria-hidden="true">
                         <ellipse cx="32" cy="36" rx="20" ry="24" fill="var(--navy)"></ellipse>
                         <ellipse cx="32" cy="40" rx="13" ry="17" fill="var(--beige)"></ellipse>
                         <circle cx="26" cy="26" r="2.4" fill="var(--navy)"></circle>
@@ -31,10 +31,14 @@
                         <ellipse cx="24" cy="60" rx="5" ry="2.5" fill="var(--caramel)"></ellipse>
                         <ellipse cx="40" cy="60" rx="5" ry="2.5" fill="var(--caramel)"></ellipse>
                     </svg><span class="logo-name">COZY MANCHOT</span></a>
-                <nav class="desktop-navigation" aria-label="Navigation principale">
-                    <a class="navigation-link" href="/past_pieces/">Past Pieces</a><a class="navigation-link active-navigation-link" href="/histoire/" aria-current="page">Who we are</a><a class="navigation-link" href="/contact/">Contact</a>
+                <nav class="desktop-navigation" aria-label="Navigation principale" data-en-aria-label="Main navigation">
+                    <a class="navigation-link" href="/past_pieces/" data-en="Past Pieces">Anciennes pièces</a><a class="navigation-link active-navigation-link" href="/histoire/" aria-current="page" data-en="Who we are">Qui sommes-nous</a><a class="navigation-link" href="/contact/">Contact</a>
                 </nav>
                 <div class="header-actions">
+                    <div class="language-switch" role="group" aria-label="Langue" data-en-aria-label="Language" data-language-switch="" hidden="">
+                        <button type="button" lang="fr" aria-label="Français" aria-pressed="true" data-language="fr">FR</button>
+                        <button type="button" lang="en" aria-label="English" aria-pressed="false" data-language="en">EN</button>
+                    </div>
                     <button class="menu-toggle" aria-label="Menu" aria-expanded="false" data-menu-toggle="" aria-controls="mobile-navigation">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="menu-icon" aria-hidden="true">
                             <path d="M4 5h16"></path>
@@ -44,8 +48,8 @@
                     </button>
                 </div>
             </div>
-            <nav class="mobile-navigation" aria-label="Navigation mobile" id="mobile-navigation" hidden="">
-                <a href="/past_pieces/">Past Pieces</a><a href="/histoire/">Who we are</a><a href="/contact/">Contact</a>
+            <nav class="mobile-navigation" id="mobile-navigation" hidden="" aria-label="Navigation mobile" data-en-aria-label="Mobile navigation">
+                <a href="/past_pieces/" data-en="Past Pieces">Anciennes pièces</a><a href="/histoire/" data-en="Who we are">Qui sommes-nous</a><a href="/contact/">Contact</a>
             </nav>
         </header>
         <!-- Page content -->
@@ -62,30 +66,28 @@
                         <ellipse cx="24" cy="60" rx="5" ry="2.5" fill="var(--caramel)"></ellipse>
                         <ellipse cx="40" cy="60" rx="5" ry="2.5" fill="var(--caramel)"></ellipse>
                     </svg>
-                    <h1 class="story-title">Une colonie qui se tient au chaud</h1>
-                    <p class="large-paragraph">
-            Cozy Manchot, c'est une gang d'étudiants qui trouvaient ça triste de voir autant de
-            beaux vêtements finir aux poubelles. Alors on a décidé d'en faire quelque chose. </p>
+                    <h1 class="story-title" data-en="The company, us, and you">L’entreprise, nous et vous</h1>
+                    <p class="large-paragraph" data-en="Cozy Manchot is a team of penguins — not the ones waiting comfortably in the nest, but the ones diving in to rescue discarded cloth and threads, turning them into fashion you can wear with pride. Cozy Manchot, that’s us. And we’re here to clean up the Earth’s fabric mess.">Cozy Manchot est une équipe de manchots — pas ceux qui attendent confortablement dans le nid, mais ceux qui plongent pour récupérer des tissus et des fils jetés et les transformer en vêtements que vous pouvez porter avec fierté. Cozy Manchot, c’est nous. Et nous sommes là pour nettoyer le désordre textile de la Terre.</p>
                 </div>
             </section>
             <section class="mission-grid" id="mission">
                 <div class="mission-card">
-                    <h2 class="subsection-title">Notre mission</h2>
-                    <p class="spaced-paragraph">
-            Au Québec, des tonnes de textile sont jetées chaque année. On veut prouver qu'un
-            vêtement usagé peut être plus beau, plus doux et plus aimé que du neuf. </p>
-                </div>
-                <div class="mascot-card">
-                    <h2 class="subsection-title">Pourquoi un manchot?</h2>
-                    <p class="spaced-paragraph">
-            Parce que les manchots survivent au froid en se serrant les uns contre les autres. C'est
-            un peu ça, notre idée de la chaleur : simple, partagée, honnête. Quasiment chaud. </p>
+                    <h2 class="subsection-title" data-en="Our mission">Notre mission</h2>
+                    <p class="spaced-paragraph" data-en="Every single day, massive amounts of textile waste end up in landfills across the world, with over 340,000 tonnes disposed of in Quebec alone. Instead of letting usable fabrics go to waste, we believe every piece of second-hand clothing deserves a second life. That is why Cozy Manchot was created.">Chaque jour, d’énormes quantités de déchets textiles finissent dans des sites d’enfouissement partout dans le monde, dont plus de 340 000 tonnes jetées au Québec seulement. Au lieu de laisser des tissus utilisables se gaspiller, nous croyons que chaque vêtement d’occasion mérite une seconde vie. C’est pourquoi Cozy Manchot a été créé.</p>
+                    <p class="spaced-paragraph" data-en="Our goal is to recycle and upcycle second-hand garments into comfortable, durable, and stylish pieces you will love to wear—keeping clothes out of the trash and building a more sustainable future, one cozy item at a time.">Notre objectif est de recycler et de surcycler des vêtements d’occasion pour en faire des pièces confortables, durables et élégantes que vous aimerez porter — en évitant que les vêtements finissent à la poubelle et en bâtissant un avenir plus durable, une pièce douillette à la fois.</p>
                 </div>
             </section>
             <section class="story-process-section" id="transformation">
-</section>
-            <section class="page-section-bottom" id="equipe">
-</section>
+                <h2 class="section-title" data-en="Our standards">Nos standards</h2>
+                <span data-en="Handcrafted, made by motivated students, manufactured entirely in Quebec. Choose us for our environmental mission but also for our social mission (addressing the problem of cold among people in need). Finally, of course, support young people in their wild ideas!">Artisanal, fait par des etudiant motivé, fabriqué 100% au Québec. Nous choisir pour notre mission écologique mais aussi pour notre mission sociale (régler le problème de froid chez les personnes en besoin). Finalement, biensur, soutenir des jeunes dans leurs délires !</span>
+            </section>
+            <section class="story-process-section" id="choix">
+                <h2 class="section-title" data-en="Why choose us">Pourquoi nous choisir</h2><span data-en="Our product is handcrafted, made by motivated students, and manufactured entirely in Quebec. You can choose us for our environmental mission, but also for our social mission of addressing the problem of cold among disadvantaged people who need it.">Notre produit est artisanal, fait par des etudiant motivé, fabriqué 100% au Québec. Vous pouvez nous choisir pour notre mission écologique, mais aussi pour notre mission sociale de régler le problème de froid chez les personnes défavorisées qui en ont besoin.</span><br><span data-en="Finally, of course, support young people in their wild ideas!">Finalement, bien-sûr, soutenir des jeunes dans leurs délires !</span>
+            </section>
+            <section class="story-process-section" id="materiaux">
+                <h2 class="section-title" data-en="Material source">Provenance des matériaux</h2>
+                <span data-en="Our second hand recycled fabric used for the blanket are imported from the the">Nos tissus recyclés de seconde main utilisés pour la couverture proviennent du</span> <b data-en="Renaissance network">réseau Renaissance</b> <span data-en="and from">et de</span>&nbsp;<b data-en="St. Madeleine Catholic Church.">l’église catholique Sainte-Madeleine.</b>
+            </section>
         </main>
         <!-- Footer -->
         <footer class="navy-section" id="site-footer">
@@ -103,14 +105,14 @@
                                 <ellipse cx="40" cy="60" rx="5" ry="2.5" fill="var(--caramel)"></ellipse>
                             </svg></span><span class="footer-brand">COZY MANCHOT</span>
                     </div>
-                    <p class="footer-tagline">Quasiment chaud.</p>
+                    <p class="footer-tagline" data-en="Almost warm.">Quasiment chaud.</p>
                 </div>
                 <ul class="footer-navigation">
                     <li>
-                        <a class="footer-link" href="/past_pieces/">Past Pieces</a>
+                        <a class="footer-link" href="/past_pieces/" data-en="Past Pieces">Anciennes pièces</a>
                     </li>
                     <li>
-                        <a class="footer-link" href="/histoire/" aria-current="page">Who we are</a>
+                        <a class="footer-link" href="/histoire/" aria-current="page" data-en="Who we are">Qui sommes-nous</a>
                     </li>
                     <li>
                         <a class="footer-link" href="/contact/">Contact</a>
@@ -125,7 +127,7 @@
                             </svg> 
               Instagram</a><a href="https://tiktok.com" target="_blank" rel="noreferrer" class="social-link">TikTok</a>
                     </div>
-                    <p>Fait avec ❤️ à Montréal</p>
+                    <p data-en="Made with ❤️ in Montréal">Fait avec ❤️ à Montréal</p>
                     <p class="copyright">© <span data-year="">2026</span> Cozy Manchot</p>
                 </div>
             </div>

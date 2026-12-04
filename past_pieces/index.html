@@ -1,27 +1,27 @@
 <!doctype html>
-<html lang="fr-CA">
+<html lang="fr">
     <head>
         <meta charset="utf-8"/>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abel&amp;family=Acme&amp;family=Alyamama&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap"/>
         <meta name="viewport" content="width=device-width, initial-scale=1"/>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Acme&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap"/>
-        <title>Past Pieces — Cozy Manchot</title>
+        <title data-en="Past Pieces — Cozy Manchot">Anciennes pièces — Cozy Manchot</title>
         <meta property="og:type" content="website"/>
         <meta name="twitter:card" content="summary_large_image"/>
-        <meta name="description" content="Tous nos hoodies et couvertures upcyclés, pièces uniques en $ CAD."/>
-        <meta property="og:title" content="Past Pieces — Cozy Manchot"/>
-        <meta property="og:description" content="Hoodies et couvertures upcyclés, pièces uniques."/>
+        <meta name="description" content="Tous nos hoodies et couvertures upcyclés, pièces uniques en $ CAD." data-en-content="All our upcycled hoodies and blankets, unique pieces priced in CAD."/>
+        <meta property="og:title" content="Anciennes pièces — Cozy Manchot" data-en-content="Past Pieces — Cozy Manchot"/>
+        <meta property="og:description" content="Hoodies et couvertures upcyclés, pièces uniques." data-en-content="Upcycled hoodies and blankets, unique pieces."/>
         <link rel="preconnect" href="https://fonts.googleapis.com"/>
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>
         <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
         <link rel="stylesheet" href="/styles.css"/>
         <script type="module" src="/site.js"></script>
     </head>
-    <body data-page="Past Pieces">
-        <a href="#main" class="skip-link">Aller au contenu</a>
+    <body data-page="past-pieces">
+        <a href="#main" class="skip-link" data-en="Skip to content">Aller au contenu</a>
         <!-- Header and navigation -->
         <header class="site-header" id="site-header">
             <div class="header-layout">
-                <a class="site-logo" aria-label="Cozy Manchot, accueil" href="/"><svg viewBox="0 0 64 64" class="logo-penguin" aria-hidden="true">
+                <a class="site-logo" href="/" aria-label="Cozy Manchot, accueil" data-en-aria-label="Cozy Manchot, home"><svg viewBox="0 0 64 64" class="logo-penguin" aria-hidden="true">
                         <ellipse cx="32" cy="36" rx="20" ry="24" fill="var(--navy)"></ellipse>
                         <ellipse cx="32" cy="40" rx="13" ry="17" fill="var(--beige)"></ellipse>
                         <circle cx="26" cy="26" r="2.4" fill="var(--navy)"></circle>
@@ -31,10 +31,14 @@
                         <ellipse cx="24" cy="60" rx="5" ry="2.5" fill="var(--caramel)"></ellipse>
                         <ellipse cx="40" cy="60" rx="5" ry="2.5" fill="var(--caramel)"></ellipse>
                     </svg><span class="logo-name">COZY MANCHOT</span></a>
-                <nav class="desktop-navigation" aria-label="Navigation principale">
-                    <a class="navigation-link active-navigation-link" href="/past_pieces/" aria-current="page">Past Pieces</a><a class="navigation-link" href="/histoire/">Who we are</a><a class="navigation-link" href="/contact/">Contact</a>
+                <nav class="desktop-navigation" aria-label="Navigation principale" data-en-aria-label="Main navigation">
+                    <a class="navigation-link active-navigation-link" href="/past_pieces/" aria-current="page" data-en="Past Pieces">Anciennes pièces</a><a class="navigation-link" href="/histoire/" data-en="Who we are">Qui sommes-nous</a><a class="navigation-link" href="/contact/">Contact</a>
                 </nav>
                 <div class="header-actions">
+                    <div class="language-switch" role="group" aria-label="Langue" data-en-aria-label="Language" data-language-switch="" hidden="">
+                        <button type="button" lang="fr" aria-label="Français" aria-pressed="true" data-language="fr">FR</button>
+                        <button type="button" lang="en" aria-label="English" aria-pressed="false" data-language="en">EN</button>
+                    </div>
                     <button class="menu-toggle" aria-label="Menu" aria-expanded="false" data-menu-toggle="" aria-controls="mobile-navigation">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="menu-icon" aria-hidden="true">
                             <path d="M4 5h16"></path>
@@ -44,18 +48,18 @@
                     </button>
                 </div>
             </div>
-            <nav class="mobile-navigation" aria-label="Navigation mobile" id="mobile-navigation" hidden="">
-                <a href="/past_pieces/">Past Pieces</a><a href="/histoire/">Who we are</a><a href="/contact/">Contact</a>
+            <nav class="mobile-navigation" id="mobile-navigation" hidden="" aria-label="Navigation mobile" data-en-aria-label="Mobile navigation">
+                <a href="/past_pieces/" data-en="Past Pieces">Anciennes pièces</a><a href="/histoire/" data-en="Who we are">Qui sommes-nous</a><a href="/contact/">Contact</a>
             </nav>
         </header>
         <!-- Page content -->
         <main id="main">
             <div class="shop-page" data-shop="" data-category="all">
-                <h1 class="page-title">La Past Pieces</h1>
-                <p class="page-intro">Galerie de nos produits vendus antérieurement</p>
+                <h1 class="page-title" data-en="Past Pieces">Anciennes pièces</h1>
+                <p class="page-intro" data-en="Gallery of our previously sold products">Galerie de nos produits vendus antérieurement</p>
                 <div class="shop-grid" data-products="">
                     <a class="product-card" href="/past_pieces/calin-caramel/" data-product-card="" data-product-id="calin-caramel" data-category="hoodies" data-sizes="M|L" data-color="Brun" data-price="62"><div class="product-card-art">
-                            <svg viewBox="0 0 300 360" class="product-card-image" role="img" aria-label="Motif graphique de Le Câlin Caramel" preserveAspectRatio="xMidYMid slice">
+                            <svg viewBox="0 0 300 360" class="product-card-image" role="img" aria-label="Motif graphique de Le Câlin Caramel" preserveAspectRatio="xMidYMid slice" data-en-aria-label="Graphic pattern for Le Câlin Caramel">
                                 <defs>
                                     <pattern id="p-calin-caramel-0-illustration-10" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="rotate(0)">
                                         <rect width="24" height="8" fill="var(--beige)" opacity=".35"></rect>
@@ -67,15 +71,15 @@
                                 <text x="150" y="200" text-anchor="middle" font-family="Acme, sans-serif" font-weight="800" font-size="120" fill="var(--beige)" opacity=".9">
                                     C
 </text>
-                            </svg><span class="product-badge">Pièce unique</span>
+                            </svg><span class="product-badge" data-en="One-of-a-kind piece">Pièce unique</span>
                         </div> <div class="product-card-info">
                             <div class="product-card-copy">
                                 <h3 class="product-card-title">Le Câlin Caramel</h3>
-                                <p class="muted-caption">Chaud comme un chocolat chaud.</p>
+                                <p class="muted-caption" data-en="As warm as hot chocolate.">Chaud comme un chocolat chaud.</p>
                             </div>
                         </div></a>
                     <a class="product-card" href="/past_pieces/capitaine-marine/" data-product-card="" data-product-id="capitaine-marine" data-category="hoodies" data-sizes="L|XL" data-color="Marine" data-price="68"><div class="product-card-art">
-                            <svg viewBox="0 0 300 360" class="product-card-image" role="img" aria-label="Motif graphique de Le Capitaine Marine" preserveAspectRatio="xMidYMid slice">
+                            <svg viewBox="0 0 300 360" class="product-card-image" role="img" aria-label="Motif graphique de Le Capitaine Marine" preserveAspectRatio="xMidYMid slice" data-en-aria-label="Graphic pattern for Le Capitaine Marine">
                                 <defs>
                                     <pattern id="p-capitaine-marine-0-illustration-16" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="rotate(0)">
                                         <circle cx="12" cy="12" r="3.4285714285714284" fill="var(--beige)" opacity=".4"></circle>
@@ -87,11 +91,11 @@
                                 <text x="150" y="200" text-anchor="middle" font-family="Acme, sans-serif" font-weight="800" font-size="120" fill="var(--beige)" opacity=".9">
                                     M
 </text>
-                            </svg><span class="product-badge last-piece-badge">Dernière pièce</span>
+                            </svg><span class="product-badge last-piece-badge" data-en="Last piece">Dernière pièce</span>
                         </div> <div class="product-card-info">
                             <div class="product-card-copy">
                                 <h3 class="product-card-title">Le Capitaine Marine</h3>
-                                <p class="muted-caption">Pour les longues soirées d'hiver.</p>
+                                <p class="muted-caption" data-en="For long winter evenings.">Pour les longues soirées d'hiver.</p>
                             </div>
                         </div></a>
                 </div>
@@ -106,8 +110,8 @@
                         <ellipse cx="24" cy="60" rx="5" ry="2.5" fill="var(--caramel)"></ellipse>
                         <ellipse cx="40" cy="60" rx="5" ry="2.5" fill="var(--caramel)"></ellipse>
                     </svg>
-                    <p class="shop-empty-title">Rien ici… pour l'instant!</p>
-                    <p>Essaie un autre filtre.</p>
+                    <p class="shop-empty-title" data-en="Nothing here… for now!">Rien ici… pour l'instant!</p>
+                    <p data-en="Try another filter.">Essaie un autre filtre.</p>
                 </div>
             </div>
         </main>
@@ -127,14 +131,14 @@
                                 <ellipse cx="40" cy="60" rx="5" ry="2.5" fill="var(--caramel)"></ellipse>
                             </svg></span><span class="footer-brand">COZY MANCHOT</span>
                     </div>
-                    <p class="footer-tagline">Quasiment chaud.</p>
+                    <p class="footer-tagline" data-en="Almost warm.">Quasiment chaud.</p>
                 </div>
                 <ul class="footer-navigation">
                     <li>
-                        <a class="footer-link" href="/past_pieces/" aria-current="page">Past Pieces</a>
+                        <a class="footer-link" href="/past_pieces/" aria-current="page" data-en="Past Pieces">Anciennes pièces</a>
                     </li>
                     <li>
-                        <a class="footer-link" href="/histoire/">Who we are</a>
+                        <a class="footer-link" href="/histoire/" data-en="Who we are">Qui sommes-nous</a>
                     </li>
                     <li>
                         <a class="footer-link" href="/contact/">Contact</a>
@@ -149,7 +153,7 @@
                             </svg> 
               Instagram</a><a href="https://tiktok.com" target="_blank" rel="noreferrer" class="social-link">TikTok</a>
                     </div>
-                    <p>Fait avec ❤️ à Montréal</p>
+                    <p data-en="Made with ❤️ in Montréal">Fait avec ❤️ à Montréal</p>
                     <p class="copyright">© <span data-year="">2026</span> Cozy Manchot</p>
                 </div>
             </div>

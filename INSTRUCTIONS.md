@@ -1,10 +1,10 @@
 ## Edit a page
 
 - Homepage — `index.html`
-- Past Pieces — `Past Pieces/index.html`
+- Past pieces — `past_pieces/index.html`
 - Story — `histoire/index.html`
-- Contact and FAQ — `contact/index.html`
-- Individual products — `Past Pieces/<product-id>/index.html`
+- Contact — `contact/index.html`
+- Individual products — `past_pieces/<product-id>/index.html`
 - Missing pages — `404.html`
 
 Move, duplicate, or edit HTML directly inside that page. SVG illustrations are inline so their shapes and colors stay in the page too. Each page has its own navigation and footer, which can be edited independently.

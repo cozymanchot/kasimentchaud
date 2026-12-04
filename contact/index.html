@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="fr-CA">
+<html lang="fr">
     <head>
         <meta charset="utf-8"/>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abel&amp;family=Acme&amp;family=Alyamama&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap"/>
         <meta name="viewport" content="width=device-width, initial-scale=1"/>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Acme&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap"/>
-        <title>Contact et FAQ — Cozy Manchot</title>
+        <title>Contact — Cozy Manchot</title>
         <meta property="og:type" content="website"/>
         <meta name="twitter:card" content="summary_large_image"/>
-        <meta name="description" content="Écris-nous et trouve les réponses sur la livraison, les retours, l'entretien et les tailles."/>
-        <meta property="og:title" content="Contact et FAQ — Cozy Manchot"/>
-        <meta property="og:description" content="Une question? La colonie te répond."/>
+        <meta name="description" content="Contactez-nous au sujet d’une pièce, d’une commande ou pour nous faire part de vos commentaires." data-en-content="Contact us about a piece, an order, or your feedback."/>
+        <meta property="og:title" content="Contact — Cozy Manchot"/>
+        <meta property="og:description" content="Une question? La colonie te répond." data-en-content="Have a question? The colony answers."/>
         <link rel="preconnect" href="https://fonts.googleapis.com"/>
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>
         <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
@@ -17,11 +17,11 @@
         <script type="module" src="/site.js"></script>
     </head>
     <body data-page="contact">
-        <a href="#main" class="skip-link">Aller au contenu</a>
+        <a href="#main" class="skip-link" data-en="Skip to content">Aller au contenu</a>
         <!-- Header and navigation -->
         <header class="site-header" id="site-header">
             <div class="header-layout">
-                <a class="site-logo" aria-label="Cozy Manchot, accueil" href="/"><svg viewBox="0 0 64 64" class="logo-penguin" aria-hidden="true">
+                <a class="site-logo" href="/" aria-label="Cozy Manchot, accueil" data-en-aria-label="Cozy Manchot, home"><svg viewBox="0 0 64 64" class="logo-penguin" aria-hidden="true">
                         <ellipse cx="32" cy="36" rx="20" ry="24" fill="var(--navy)"></ellipse>
                         <ellipse cx="32" cy="40" rx="13" ry="17" fill="var(--beige)"></ellipse>
                         <circle cx="26" cy="26" r="2.4" fill="var(--navy)"></circle>
@@ -31,10 +31,14 @@
                         <ellipse cx="24" cy="60" rx="5" ry="2.5" fill="var(--caramel)"></ellipse>
                         <ellipse cx="40" cy="60" rx="5" ry="2.5" fill="var(--caramel)"></ellipse>
                     </svg><span class="logo-name">COZY MANCHOT</span></a>
-                <nav class="desktop-navigation" aria-label="Navigation principale">
-                    <a class="navigation-link" href="/past_pieces/">Past Pieces</a><a class="navigation-link" href="/histoire/">Who we are</a><a class="navigation-link active-navigation-link" href="/contact/" aria-current="page">Contact</a>
+                <nav class="desktop-navigation" aria-label="Navigation principale" data-en-aria-label="Main navigation">
+                    <a class="navigation-link" href="/past_pieces/" data-en="Past Pieces">Anciennes pièces</a><a class="navigation-link" href="/histoire/" data-en="Who we are">Qui sommes-nous</a><a class="navigation-link active-navigation-link" href="/contact/" aria-current="page">Contact</a>
                 </nav>
                 <div class="header-actions">
+                    <div class="language-switch" role="group" aria-label="Langue" data-en-aria-label="Language" data-language-switch="" hidden="">
+                        <button type="button" lang="fr" aria-label="Français" aria-pressed="true" data-language="fr">FR</button>
+                        <button type="button" lang="en" aria-label="English" aria-pressed="false" data-language="en">EN</button>
+                    </div>
                     <button class="menu-toggle" aria-label="Menu" aria-expanded="false" data-menu-toggle="" aria-controls="mobile-navigation">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="menu-icon" aria-hidden="true">
                             <path d="M4 5h16"></path>
@@ -44,21 +48,23 @@
                     </button>
                 </div>
             </div>
-            <nav class="mobile-navigation" aria-label="Navigation mobile" id="mobile-navigation" hidden="">
-                <a href="/past_pieces/">Past Pieces</a><a href="/histoire/">Who we are</a><a href="/contact/">Contact</a>
+            <nav class="mobile-navigation" id="mobile-navigation" hidden="" aria-label="Navigation mobile" data-en-aria-label="Mobile navigation">
+                <a href="/past_pieces/" data-en="Past Pieces">Anciennes pièces</a><a href="/histoire/" data-en="Who we are">Qui sommes-nous</a><a href="/contact/">Contact</a>
             </nav>
         </header>
         <!-- Page content -->
         <main id="main">
             <div class="contact-page">
                 <section>
-                    <h1 class="page-title">Écris-nous</h1>
-                    <p class="team-description">
-            Pour commander une pièce, écris-nous ici ou contacte-nous directement. Indique le produit et la taille souhaités. </p>
-                    <form id="message" class="contact-form" data-contact-form="">
-                        <label class="form-field"><span class="form-label">Nom</span><input name="name" autocomplete="name" required="" class="form-input"/></label><label class="form-field"><span class="form-label">Courriel</span><input name="email" type="email" autocomplete="email" required="" class="form-input"/></label><label class="form-field"><span class="form-label">Message</span><textarea name="message" required="" rows="5" class="form-input"></textarea></label><button class="button-primary">Prévisualiser le message</button>
+                    <h1 class="page-title" data-en="Contact us">Contactez-nous</h1>
+                    <p class="team-description" data-en="Your feedback is important to us">Vos commentaires sont importants pour nous</p>
+                    <p class="team-description" data-en="To order a piece, write to us here or contact us directly. Indicate the product and the desired size.">Pour commander une pièce, écris-nous ici ou contacte-nous directement. Indique le produit et la taille souhaités.</p>
+                    <form id="message" class="contact-form" data-contact-form="" data-enquiry-template-fr="Bonjour! Je souhaite commander {product}. Est-ce disponible?" data-enquiry-template-en="Hello! I would like to order {product}. Is it available?" data-enquiry-size-template-fr="Bonjour! Je souhaite commander {product}, taille {size}. Est-ce disponible?" data-enquiry-size-template-en="Hello! I would like to order {product}, size {size}. Is it available?" data-contact-email="recipient@example.com">
+                        <label class="form-field"><span class="form-label" data-en="Subject">Objet</span><input type="text" name="subject" required="" class="form-input"></label>
+                        <label class="form-field"><span class="form-label">Message</span><textarea name="message" required="" rows="5" class="form-input"></textarea></label>
+                        <button type="submit" class="button-primary" data-en="Open email draft">Ouvrir un brouillon de courriel</button>
                     </form>
-                    <p class="muted-caption">Ce formulaire est en démonstration. Aucun message n’est envoyé pour le moment.</p>
+                    <p class="muted-caption" data-en="This opens your email app. The recipient is currently an example address; no message is sent by this website.">Ceci ouvre votre application de courriel. Le destinataire est actuellement une adresse d’exemple; aucun message n’est envoyé par ce site Web.</p>
                     <div class="contact-success" data-contact-success="" role="status" hidden="">
                         <svg viewBox="0 0 64 64" class="success-penguin" aria-hidden="true">
                             <ellipse cx="32" cy="36" rx="20" ry="24" fill="var(--navy)"></ellipse>
@@ -70,9 +76,9 @@
                             <ellipse cx="24" cy="60" rx="5" ry="2.5" fill="var(--caramel)"></ellipse>
                             <ellipse cx="40" cy="60" rx="5" ry="2.5" fill="var(--caramel)"></ellipse>
                         </svg>
-                        <p class="success-title">Aperçu du message</p>
+                        <p class="success-title" data-en="Message preview">Aperçu du message</p>
                         <p class="contact-message-preview" data-contact-preview=""></p>
-                        <p>Aucun message n’a été envoyé. Contacte-nous directement pour ta commande.</p>
+                        <p data-en="No message has been sent. Contact us directly for your order.">Aucun message n’a été envoyé. Contacte-nous directement pour ta commande.</p>
                     </div>
                     <div class="contact-social-links">
                         <a href="https://instagram.com" target="_blank" rel="noreferrer" class="button-outline"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="social-icon" aria-hidden="true">
@@ -81,51 +87,6 @@
                                 <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
                             </svg> 
               Instagram</a><a href="https://tiktok.com" target="_blank" rel="noreferrer" class="button-outline">TikTok</a>
-                    </div>
-                </section>
-                <section>
-                    <h2 class="section-title">Questions fréquentes</h2>
-                    <div class="faq-list">
-                        <details class="faq-item">
-                            <summary class="faq-question">
-                                Combien de temps prend la livraison?<span class="faq-toggle">+</span>
-                            </summary>
-                            <p class="paragraph-spacing">
-                On expédie en 2 à 3 jours ouvrables partout au Québec et au Canada. Livraison
-                gratuite dès 75 $. </p>
-                        </details>
-                        <details class="faq-item">
-                            <summary class="faq-question">
-                                Est-ce que je peux retourner une pièce?<span class="faq-toggle">+</span>
-                            </summary>
-                            <p class="paragraph-spacing">
-                Oui! Tu as 30 jours pour nous la retourner, en bon état. On te rembourse dès
-                réception. </p>
-                        </details>
-                        <details class="faq-item">
-                            <summary class="faq-question">
-                                Comment je lave mon hoodie ou ma couverture?<span class="faq-toggle">+</span>
-                            </summary>
-                            <p class="paragraph-spacing">
-                À l'eau froide, cycle délicat, à l'envers. Séchage à plat de préférence. Elle va
-                durer encore longtemps. </p>
-                        </details>
-                        <details class="faq-item">
-                            <summary class="faq-question">
-                                Comment choisir ma taille?<span class="faq-toggle">+</span>
-                            </summary>
-                            <p class="paragraph-spacing">
-                Chaque fiche indique la taille de la pièce. Nos hoodies sont souvent amples : en cas
-                de doute, écris-nous et on te donne les mesures exactes. </p>
-                        </details>
-                        <details class="faq-item">
-                            <summary class="faq-question">
-                                Comment vous choisissez les pièces?<span class="faq-toggle">+</span>
-                            </summary>
-                            <p class="paragraph-spacing">
-                On cherche des tissus solides et doux, sans dommages majeurs, avec une couleur ou un
-                détail qui nous fait sourire. </p>
-                        </details>
                     </div>
                 </section>
             </div>
@@ -146,14 +107,14 @@
                                 <ellipse cx="40" cy="60" rx="5" ry="2.5" fill="var(--caramel)"></ellipse>
                             </svg></span><span class="footer-brand">COZY MANCHOT</span>
                     </div>
-                    <p class="footer-tagline">Quasiment chaud.</p>
+                    <p class="footer-tagline" data-en="Almost warm.">Quasiment chaud.</p>
                 </div>
                 <ul class="footer-navigation">
                     <li>
-                        <a class="footer-link" href="/past_pieces/">Past Pieces</a>
+                        <a class="footer-link" href="/past_pieces/" data-en="Past Pieces">Anciennes pièces</a>
                     </li>
                     <li>
-                        <a class="footer-link" href="/histoire/">Who we are</a>
+                        <a class="footer-link" href="/histoire/" data-en="Who we are">Qui sommes-nous</a>
                     </li>
                     <li>
                         <a class="footer-link" href="/contact/" aria-current="page">Contact</a>
@@ -168,7 +129,7 @@
                             </svg> 
               Instagram</a><a href="https://tiktok.com" target="_blank" rel="noreferrer" class="social-link">TikTok</a>
                     </div>
-                    <p>Fait avec ❤️ à Montréal</p>
+                    <p data-en="Made with ❤️ in Montréal">Fait avec ❤️ à Montréal</p>
                     <p class="copyright">© <span data-year="">2026</span> Cozy Manchot</p>
                 </div>
             </div>

@@ -1,5 +1,87 @@
 // Shared behavior only. All page content and markup live in the HTML files.
 const editing = new URLSearchParams(window.location.search).has("edit");
+const visualEditing =
+  editing || new URLSearchParams(window.location.search).has("pgedit");
+const languagePreferenceKey = "cozy-manchot-language";
+const languageUpdates = [];
+const languageButtons = document.querySelectorAll("[data-language]");
+const translations = Array.from(
+  document.querySelectorAll("[data-en]"),
+  (element) => ({
+    element,
+    french: element.textContent,
+    english: element.dataset.en,
+  }),
+);
+const translatedAttributes = [];
+for (const attribute of [
+  "aria-label",
+  "alt",
+  "placeholder",
+  "title",
+  "content",
+]) {
+  for (const element of document.querySelectorAll(`[data-en-${attribute}]`)) {
+    translatedAttributes.push({
+      element,
+      attribute,
+      french: element.getAttribute(attribute),
+      english: element.getAttribute(`data-en-${attribute}`),
+    });
+  }
+}
+
+// French is the editable HTML source. English translations stay beside it in data-en.
+// Keep the source language in Pinegrow so saving a preview cannot overwrite that source.
+let language = "fr";
+if (!visualEditing) {
+  const primaryLanguage =
+    window.navigator?.languages?.[0] || window.navigator?.language || "fr";
+  language = /^en(?:-|$)/i.test(primaryLanguage) ? "en" : "fr";
+  try {
+    const saved = window.localStorage.getItem(languagePreferenceKey);
+    if (saved === "fr" || saved === "en") language = saved;
+  } catch {
+    // Browser privacy settings may block storage; the switch still works on this page.
+  }
+}
+
+function setLanguage(nextLanguage) {
+  language = nextLanguage;
+  document.documentElement.lang = language;
+  for (const { element, french, english } of translations) {
+    element.textContent = language === "en" ? english : french;
+  }
+  for (const { element, attribute, french, english } of translatedAttributes) {
+    element.setAttribute(attribute, language === "en" ? english : french);
+  }
+  for (const button of languageButtons) {
+    button.setAttribute(
+      "aria-pressed",
+      String(button.dataset.language === language),
+    );
+  }
+  for (const update of languageUpdates) update();
+}
+
+setLanguage(language);
+const languageSwitch = document.querySelector("[data-language-switch]");
+if (languageSwitch) languageSwitch.hidden = false;
+for (const button of languageButtons) button.disabled = visualEditing;
+if (!visualEditing) {
+  for (const button of languageButtons) {
+    button.addEventListener("click", () => {
+      const selected = button.dataset.language;
+      if (selected !== "en" && selected !== "fr") return;
+      setLanguage(selected);
+      try {
+        window.localStorage.setItem(languagePreferenceKey, selected);
+      } catch {
+        // Keep the current selection even when storage is unavailable.
+      }
+    });
+  }
+}
 
 for (const year of document.querySelectorAll("[data-year]")) {
   year.textContent = String(new Date().getFullYear());
@@ -22,12 +104,29 @@ newsletterForm?.addEventListener("submit", (event) => {
 const contactForm = document.querySelector("[data-contact-form]");
 const enquiry = new URLSearchParams(window.location.search);
 const message = contactForm?.querySelector('[name="message"]');
-if (message && enquiry.get("produit") && !message.value) {
+let generatedMessage = "";
+function updateEnquiryLanguage() {
+  if (!message || !enquiry.get("produit")) return;
+  if (message.value && message.value !== generatedMessage) return;
   const size = enquiry.get("taille");
-  message.value = `Bonjour! Je souhaite commander ${enquiry.get("produit")}${size ? `, taille ${size}` : ""}. Est-ce disponible?`;
+  const template = contactForm.getAttribute(
+    `data-enquiry-${size ? "size-" : ""}template-${language}`,
+  );
+  generatedMessage = template.replace(/\{(product|size)\}/g, (_match, field) =>
+    field === "product" ? enquiry.get("produit") : size,
+  );
+  message.value = generatedMessage;
 }
+languageUpdates.push(updateEnquiryLanguage);
+updateEnquiryLanguage();
 contactForm?.addEventListener("submit", (event) => {
   event.preventDefault();
+  const recipient = contactForm.dataset?.contactEmail;
+  if (recipient) {
+    const subject = contactForm.querySelector('[name="subject"]')?.value || "";
+    window.location.href = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message.value)}`;
+    return;
+  }
   contactForm.hidden = true;
   document.querySelector("[data-contact-preview]").textContent = message.value;
   document.querySelector("[data-contact-success]").hidden = false;
@@ -46,7 +145,9 @@ if (shop) {
     const categoryCards = cards.filter(
       (card) => category === "all" || card.dataset.category === category,
     );
-    const sizes = new Set(categoryCards.flatMap((card) => card.dataset.sizes.split("|")));
+    const sizes = new Set(
+      categoryCards.flatMap((card) => card.dataset.sizes.split("|")),
+    );
     const colors = new Set(categoryCards.map((card) => card.dataset.color));
     for (const button of shop.querySelectorAll("[data-filter] button")) {
       const filter = button.parentElement.dataset.filter;
@@ -55,7 +156,8 @@ if (shop) {
       button.setAttribute("aria-pressed", String(value === selected));
       button.hidden =
         value !== "all" &&
-        ((filter === "size" && !sizes.has(value)) || (filter === "color" && !colors.has(value)));
+        ((filter === "size" && !sizes.has(value)) ||
+          (filter === "color" && !colors.has(value)));
     }
 
     let visibleCount = 0;
@@ -69,10 +171,16 @@ if (shop) {
     }
     const ordered = [...cards];
     if (sort?.value === "asc") {
-      ordered.sort((first, second) => Number(first.dataset.price) - Number(second.dataset.price));
+      ordered.sort(
+        (first, second) =>
+          Number(first.dataset.price) - Number(second.dataset.price),
+      );
     }
     if (sort?.value === "desc") {
-      ordered.sort((first, second) => Number(second.dataset.price) - Number(first.dataset.price));
+      ordered.sort(
+        (first, second) =>
+          Number(second.dataset.price) - Number(first.dataset.price),
+      );
     }
     grid.append(...ordered);
     shop.querySelector("[data-shop-empty]").hidden = visibleCount > 0;
@@ -103,11 +211,16 @@ if (productPage) {
 
   function updateProduct() {
     for (const button of sizeButtons) {
-      button.setAttribute("aria-pressed", String(button.dataset.size === selectedSize));
+      button.setAttribute(
+        "aria-pressed",
+        String(button.dataset.size === selectedSize),
+      );
     }
     if (orderLink) {
       const query = new URLSearchParams({
-        produit: productPage.querySelector("[data-product-name]").textContent.trim(),
+        produit: productPage
+          .querySelector("[data-product-name]")
+          .textContent.trim(),
       });
       if (selectedSize) query.set("taille", selectedSize);
       orderLink.href = `/contact/?${query}#message`;
@@ -127,11 +240,15 @@ if (productPage) {
       const pattern = artwork.querySelector("pattern");
       const previousId = pattern.id;
       pattern.id = previousId + "-main";
-      for (const shape of artwork.querySelectorAll(`[fill="url(#${previousId})"]`)) {
+      for (const shape of artwork.querySelectorAll(
+        `[fill="url(#${previousId})"]`,
+      )) {
         shape.setAttribute("fill", `url(#${pattern.id})`);
       }
       visual.replaceChildren(...artwork.childNodes);
-      for (const button of productPage.querySelectorAll("[data-product-view]")) {
+      for (const button of productPage.querySelectorAll(
+        "[data-product-view]",
+      )) {
         button.setAttribute("aria-pressed", String(button === thumbnail));
       }
     });
@@ -141,7 +258,8 @@ if (productPage) {
 
 // Authoring view shows normally conditional content for visual selection.
 if (editing) {
-  for (const details of document.querySelectorAll("details")) details.open = true;
+  for (const details of document.querySelectorAll("details"))
+    details.open = true;
   for (const state of document.querySelectorAll(
     "[data-newsletter-success], [data-contact-success], [data-shop-empty]",
   )) {
