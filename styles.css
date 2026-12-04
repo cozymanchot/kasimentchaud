@@ -722,6 +722,13 @@ h4 {
     left: 1rem;
 }
 
+<<<<<<< HEAD
+@media (width >= 64rem) {
+    .hero-art img {
+        inset: 50% auto auto 50%;
+        transform: translate(-50%, -50%);
+    }
+=======
 .hero-logo {
     position: absolute;
     inset: 8%;
@@ -735,6 +742,7 @@ h4 {
     position: absolute;
     top: 0;
     left: 18%;
+>>>>>>> 4eb78fb1c010cb48f69ed1695a720952e61cf36f
 }
 
 .navy-section {
