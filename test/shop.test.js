@@ -52,6 +52,7 @@ function loadGallery(prices, sortValue) {
       },
     },
     document: {
+      documentElement: { lang: "fr" },
       querySelector(selector) {
         return selector === "[data-shop]" ? gallery : null;
       },

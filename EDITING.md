@@ -45,3 +45,11 @@ Before starting another session, if your checkout has no uncommitted changes, ru
 You can edit at the same time on your own computers. Changes appear in GitHub when each person saves, commits, and pushes; this is not a shared live canvas. Ask Codex to review and merge the two branches when ready. Do not merge or publish to `main` until that is intended.
 
 After a merge, both editors should save and commit their local work before updating their checkouts. Shared CSS edits can conflict even when you edited different pages; Git keeps both branches available for review.
+
+## English and French
+
+The header has an FR / EN switch. A saved choice takes priority; otherwise the visitor’s primary browser language selects English or French, with French as the fallback.
+
+French text stays directly in each HTML page. Its English translation is stored on the same element in `data-en`; translated labels, image descriptions, and metadata use `data-en-aria-label`, `data-en-alt`, and `data-en-content`. Names and product IDs stay unchanged. The contact form also holds both enquiry-message templates. No translation service runs automatically; update translations when requested.
+
+Pinegrow (`pgedit`) and the `?edit` authoring view keep the French source visible and disable the language buttons, preventing a saved preview from replacing it with English. The switch remains visible for layout editing. Visitors’ typed messages are never translated when they switch languages.

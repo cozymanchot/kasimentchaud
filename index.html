@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="fr-CA">
+<html lang="fr">
     <head>
         <meta charset="utf-8"/>
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abel&amp;family=Acme&amp;family=Alyamama&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap"/>
         <meta name="viewport" content="width=device-width, initial-scale=1"/>
-        <title>Cozy Manchot — Hoodies et couvertures upcyclés</title>
+        <title data-en="Cozy Manchot — Upcycled hoodies and blankets">Cozy Manchot — Hoodies et couvertures upcyclés</title>
         <meta property="og:type" content="website"/>
         <meta name="twitter:card" content="summary_large_image"/>
-        <meta name="description" content="Des hoodies et des couvertures recyclés, retravaillés avec amour au Québec. Quasiment chaud."/>
-        <meta property="og:title" content="Cozy Manchot — Quasiment chaud."/>
-        <meta property="og:description" content="Hoodies et couvertures upcyclés, pièces uniques faites au Québec."/>
+        <meta name="description" content="Des hoodies et des couvertures recyclés, retravaillés avec amour au Québec. Quasiment chaud." data-en-content="Recycled hoodies and blankets, lovingly reworked in Quebec. Almost warm."/>
+        <meta property="og:title" content="Cozy Manchot — Quasiment chaud." data-en-content="Cozy Manchot — Almost warm."/>
+        <meta property="og:description" content="Hoodies et couvertures upcyclés, pièces uniques faites au Québec." data-en-content="Upcycled hoodies and blankets, unique pieces made in Quebec."/>
         <link rel="preconnect" href="https://fonts.googleapis.com"/>
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>
         <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
@@ -17,11 +17,11 @@
         <script type="module" src="/site.js"></script>
     </head>
     <body data-page="home">
-        <a href="#main" class="skip-link">Aller au contenu</a>
+        <a href="#main" class="skip-link" data-en="Skip to content">Aller au contenu</a>
         <!-- Header and navigation -->
         <header class="site-header" id="site-header">
             <div class="header-layout">
-                <a class="site-logo" aria-label="Cozy Manchot, accueil" href="/" aria-current="page"><svg viewBox="0 0 64 64" class="logo-penguin" aria-hidden="true">
+                <a class="site-logo" href="/" aria-current="page" aria-label="Cozy Manchot, accueil" data-en-aria-label="Cozy Manchot, home"><svg viewBox="0 0 64 64" class="logo-penguin" aria-hidden="true">
                         <ellipse cx="32" cy="36" rx="20" ry="24" fill="var(--navy)"></ellipse>
                         <ellipse cx="32" cy="40" rx="13" ry="17" fill="var(--beige)"></ellipse>
                         <circle cx="26" cy="26" r="2.4" fill="var(--navy)"></circle>
@@ -31,10 +31,14 @@
                         <ellipse cx="24" cy="60" rx="5" ry="2.5" fill="var(--caramel)"></ellipse>
                         <ellipse cx="40" cy="60" rx="5" ry="2.5" fill="var(--caramel)"></ellipse>
                     </svg><span class="logo-name">COZY MANCHOT</span></a>
-                <nav class="desktop-navigation" aria-label="Navigation principale">
-                    <a class="navigation-link" href="/past_pieces/">Past Pieces</a><a class="navigation-link" href="/histoire/">Who we are</a><a class="navigation-link" href="/contact/">Contact</a>
+                <nav class="desktop-navigation" aria-label="Navigation principale" data-en-aria-label="Main navigation">
+                    <a class="navigation-link" href="/past_pieces/" data-en="Past Pieces">Anciennes pièces</a><a class="navigation-link" href="/histoire/" data-en="Who we are">Qui sommes-nous</a><a class="navigation-link" href="/contact/">Contact</a>
                 </nav>
                 <div class="header-actions">
+                    <div class="language-switch" role="group" aria-label="Langue" data-en-aria-label="Language" data-language-switch="" hidden="">
+                        <button type="button" lang="fr" aria-label="Français" aria-pressed="true" data-language="fr">FR</button>
+                        <button type="button" lang="en" aria-label="English" aria-pressed="false" data-language="en">EN</button>
+                    </div>
                     <button class="menu-toggle" aria-label="Menu" aria-expanded="false" data-menu-toggle="" aria-controls="mobile-navigation">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="menu-icon" aria-hidden="true">
                             <path d="M4 5h16"></path>
@@ -44,8 +48,8 @@
                     </button>
                 </div>
             </div>
-            <nav class="mobile-navigation" aria-label="Navigation mobile" id="mobile-navigation" hidden="">
-                <a href="/past_pieces/">Past Pieces</a><a href="/histoire/">Who we are</a><a href="/contact/">Contact</a>
+            <nav class="mobile-navigation" id="mobile-navigation" hidden="" aria-label="Navigation mobile" data-en-aria-label="Mobile navigation">
+                <a href="/past_pieces/" data-en="Past Pieces">Anciennes pièces</a><a href="/histoire/" data-en="Who we are">Qui sommes-nous</a><a href="/contact/">Contact</a>
             </nav>
         </header>
         <!-- Page content -->
@@ -53,19 +57,20 @@
             <section class="knit-background" id="accueil">
                 <div class="hero-layout">
                     <div class="hero-copy">
-                        <p class="hero-label">A company based in Quebec</p>
-                        <h1 class="hero-title">Quasiment chaud.</h1>
-                        <p class="hero-description">
-              Recycled hoodies and blankets? We got &apos;em. Simple, efficace, direct.</p>
+                        <p class="hero-label" data-en="A company based in Quebec">Une entreprise basée au Québec</p>
+                        <h1 class="hero-title" data-en="Almost warm.">Quasiment chaud.</h1>
+                        <p class="hero-description" data-en="Recycled hoodies and blankets? We got &#x27;em. Simple, effective, direct.">Des chandails à capuchon et des couvertures recyclés? On en a. Simple, efficace, direct.</p>
                         <div class="hero-buttons">
-                            <a class="button-primary" href="/past_pieces/">Past Pieces</a><a class="button-outline" href="/histoire/">Who we are</a><a class="button-primary" href="/contact/">Contact us</a>
+                            <a class="button-primary" href="/past_pieces/" data-en="Past Pieces">Anciennes pièces</a><a class="button-outline" href="/histoire/" data-en="Who we are">Qui sommes-nous</a><a class="button-primary" href="/contact/" data-en="Contact us">Contactez-nous</a>
                         </div>
                     </div>
                     <div class="hero-art">
                         <div class="hero-shape"></div>
                         <div class="hero-circle"></div>
-                        <div class="hero-logo"><img src="/logo-icon/cozymanchot.png" class="hero-penguin" alt="Cozy Manchot mascot"></div>
-                        <div class="hero-caption">Manche haute!</div>
+                        <div class="hero-logo">
+                            <img src="/logo-icon/cozymanchot.png" class="hero-penguin" alt="Mascotte de Cozy Manchot" data-en-alt="Cozy Manchot mascot">
+                        </div>
+                        <div class="hero-caption" data-en="Sleeves up!">Manche haute!</div>
                     </div>
                 </div>
             </section>
@@ -86,14 +91,14 @@
                                 <ellipse cx="40" cy="60" rx="5" ry="2.5" fill="var(--caramel)"></ellipse>
                             </svg></span><span class="footer-brand">COZY MANCHOT</span>
                     </div>
-                    <p class="footer-tagline">Quasiment chaud.</p>
+                    <p class="footer-tagline" data-en="Almost warm.">Quasiment chaud.</p>
                 </div>
                 <ul class="footer-navigation">
                     <li>
-                        <a class="footer-link" href="/past_pieces/">Past Pieces</a>
+                        <a class="footer-link" href="/past_pieces/" data-en="Past Pieces">Anciennes pièces</a>
                     </li>
                     <li>
-                        <a class="footer-link" href="/histoire/">Who we are</a>
+                        <a class="footer-link" href="/histoire/" data-en="Who we are">Qui sommes-nous</a>
                     </li>
                     <li>
                         <a class="footer-link" href="/contact/">Contact</a>

@@ -468,6 +468,34 @@ h4 {
     display: flex;
 }
 
+.language-switch {
+    display: inline-flex;
+    flex-shrink: 0;
+    gap: 0.125rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0.125rem;
+}
+
+.language-switch button {
+    min-width: 2.5rem;
+    min-height: 2.5rem;
+    border-radius: 999px;
+    font-size: 0.875rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.language-switch button[aria-pressed="true"] {
+    background-color: var(--navy);
+    color: var(--beige);
+}
+
+.language-switch button:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
 .menu-toggle {
     border-radius: 999px;
     padding: 0.625rem;
