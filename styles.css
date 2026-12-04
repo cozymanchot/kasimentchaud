@@ -723,14 +723,11 @@ h1,
     left: 1rem;
 }
 
-.hero-penguin {
-    width: 100%;
-    max-width: 100%;
-    max-height: 100%;
-    height: auto;
-    position: absolute;
-    inset: 50% auto auto 50%;
-    transform: translate(-50%, -50%);
+@media (width >= 64rem) {
+    .hero-art img {
+        inset: 50% auto auto 50%;
+        transform: translate(-50%, -50%);
+    }
 }
 
 .navy-section {
