@@ -4,13 +4,22 @@ import vm from "node:vm";
 import test from "node:test";
 
 const source = readFileSync(new URL("../site.js", import.meta.url), "utf8");
+const contactHtml = readFileSync(
+  new URL("../contact/index.html", import.meta.url),
+  "utf8",
+);
 
 function initialize(elements, search = "") {
   const location = { search };
+  const contact = elements["[data-contact-form]"];
+  if (contact)
+    contact.getAttribute = (name) =>
+      contactHtml.match(new RegExp(`${name}="([^"]*)"`))?.[1];
   vm.runInNewContext(source, {
     URLSearchParams,
     window: { location },
     document: {
+      documentElement: { lang: "fr" },
       querySelector: (selector) => elements[selector] ?? null,
       querySelectorAll: () => [],
     },

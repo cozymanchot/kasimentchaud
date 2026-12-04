@@ -8,3 +8,4 @@
 - Ordering uses product enquiry links to the contact page, not a cart or checkout. Do not claim a message was sent without a configured delivery channel.
 - Product visuals are inline SVG patterns. The brand forbids photography.
 - Run npm run check, npm test, and npm run build before publishing source changes.
+- Keep French source text in each HTML page and English translations beside it in data-en attributes. Translate existing copy directly without adding information or rewriting it; update translations when the user requests them. Preserve product and brand names.

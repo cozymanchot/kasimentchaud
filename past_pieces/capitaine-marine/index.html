@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr-CA">
+<html lang="fr">
     <head>
         <meta charset="utf-8"/>
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abel&amp;family=Acme&amp;family=Alyamama&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap"/>
@@ -7,9 +7,9 @@
         <title>Le Capitaine Marine — Cozy Manchot</title>
         <meta property="og:type" content="website"/>
         <meta name="twitter:card" content="summary_large_image"/>
-        <meta name="description" content="Un marine profond, une capuche doublée de polar recyclé. Il a déjà vécu, et il est prêt pour la suite."/>
+        <meta name="description" content="Un marine profond, une capuche doublée de polar recyclé. Il a déjà vécu, et il est prêt pour la suite." data-en-content="Deep navy, a hood lined with recycled fleece. It has already lived a life, and it is ready for what comes next."/>
         <meta property="og:title" content="Le Capitaine Marine — Cozy Manchot"/>
-        <meta property="og:description" content="Pour les longues soirées d'hiver."/>
+        <meta property="og:description" content="Pour les longues soirées d&#x27;hiver." data-en-content="For long winter evenings."/>
         <link rel="preconnect" href="https://fonts.googleapis.com"/>
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>
         <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
@@ -17,11 +17,11 @@
         <script type="module" src="/site.js"></script>
     </head>
     <body data-page="produit-capitaine-marine">
-        <a href="#main" class="skip-link">Aller au contenu</a>
+        <a href="#main" class="skip-link" data-en="Skip to content">Aller au contenu</a>
         <!-- Header and navigation -->
         <header class="site-header" id="site-header">
             <div class="header-layout">
-                <a class="site-logo" aria-label="Cozy Manchot, accueil" href="/"><svg viewBox="0 0 64 64" class="logo-penguin" aria-hidden="true">
+                <a class="site-logo" href="/" aria-label="Cozy Manchot, accueil" data-en-aria-label="Cozy Manchot, home"><svg viewBox="0 0 64 64" class="logo-penguin" aria-hidden="true">
                         <ellipse cx="32" cy="36" rx="20" ry="24" fill="var(--navy)"></ellipse>
                         <ellipse cx="32" cy="40" rx="13" ry="17" fill="var(--beige)"></ellipse>
                         <circle cx="26" cy="26" r="2.4" fill="var(--navy)"></circle>
@@ -31,10 +31,14 @@
                         <ellipse cx="24" cy="60" rx="5" ry="2.5" fill="var(--caramel)"></ellipse>
                         <ellipse cx="40" cy="60" rx="5" ry="2.5" fill="var(--caramel)"></ellipse>
                     </svg><span class="logo-name">COZY MANCHOT</span></a>
-                <nav class="desktop-navigation" aria-label="Navigation principale">
-                    <a class="navigation-link" href="/past_pieces/">Past Pieces</a><a class="navigation-link" href="/histoire/">Who we are</a><a class="navigation-link" href="/contact/">Contact</a>
+                <nav class="desktop-navigation" aria-label="Navigation principale" data-en-aria-label="Main navigation">
+                    <a class="navigation-link" href="/past_pieces/" data-en="Past Pieces">Anciennes pièces</a><a class="navigation-link" href="/histoire/" data-en="Who we are">Qui sommes-nous</a><a class="navigation-link" href="/contact/">Contact</a>
                 </nav>
                 <div class="header-actions">
+                    <div class="language-switch" role="group" aria-label="Langue" data-en-aria-label="Language" data-language-switch="" hidden="">
+                        <button type="button" lang="fr" aria-label="Français" aria-pressed="true" data-language="fr">FR</button>
+                        <button type="button" lang="en" aria-label="English" aria-pressed="false" data-language="en">EN</button>
+                    </div>
                     <button class="menu-toggle" aria-label="Menu" aria-expanded="false" data-menu-toggle="" aria-controls="mobile-navigation">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="menu-icon" aria-hidden="true">
                             <path d="M4 5h16"></path>
@@ -44,18 +48,18 @@
                     </button>
                 </div>
             </div>
-            <nav class="mobile-navigation" aria-label="Navigation mobile" id="mobile-navigation" hidden="">
-                <a href="/past_pieces/">Past Pieces</a><a href="/histoire/">Who we are</a><a href="/contact/">Contact</a>
+            <nav class="mobile-navigation" id="mobile-navigation" hidden="" aria-label="Navigation mobile" data-en-aria-label="Mobile navigation">
+                <a href="/past_pieces/" data-en="Past Pieces">Anciennes pièces</a><a href="/histoire/" data-en="Who we are">Qui sommes-nous</a><a href="/contact/">Contact</a>
             </nav>
         </header>
         <!-- Page content -->
         <main id="main">
             <div class="product-page" data-product="" data-product-id="capitaine-marine" data-price="68" data-category="hoodies" data-sizes="L|XL" data-color="Marine">
-                <a class="back-link" href="/past_pieces/" aria-current="page">← Past Pieces</a>
+                <a class="back-link" href="/past_pieces/" aria-current="page" data-en="← Past Pieces">← Anciennes pièces</a>
                 <div class="product-layout">
                     <div>
                         <div class="product-art-frame">
-                            <svg viewBox="0 0 300 360" class="product-art" role="img" aria-label="Motif graphique de Le Capitaine Marine" preserveAspectRatio="xMidYMid slice" data-main-visual="">
+                            <svg viewBox="0 0 300 360" class="product-art" role="img" aria-label="Motif graphique de Le Capitaine Marine" preserveAspectRatio="xMidYMid slice" data-main-visual="" data-en-aria-label="Graphic pattern for Le Capitaine Marine">
                                 <defs>
                                     <pattern id="p-capitaine-marine-0-illustration-4" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="rotate(0)">
                                         <circle cx="12" cy="12" r="3.4285714285714284" fill="var(--beige)" opacity=".4"></circle>
@@ -70,8 +74,8 @@
                             </svg>
                         </div>
                         <div class="product-thumbnails">
-                            <button aria-label="Vue 1" class="thumbnail" data-product-view="0" aria-pressed="true">
-                                <svg viewBox="0 0 300 360" class="thumbnail-art" role="img" aria-label="Motif graphique de Le Capitaine Marine" preserveAspectRatio="xMidYMid slice">
+                            <button class="thumbnail" data-product-view="0" aria-pressed="true" aria-label="Vue 1" data-en-aria-label="View 1">
+                                <svg viewBox="0 0 300 360" class="thumbnail-art" role="img" aria-label="Motif graphique de Le Capitaine Marine" preserveAspectRatio="xMidYMid slice" data-en-aria-label="Graphic pattern for Le Capitaine Marine">
                                     <defs>
                                         <pattern id="p-capitaine-marine-0-illustration-5" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="rotate(0)">
                                             <circle cx="12" cy="12" r="3.4285714285714284" fill="var(--beige)" opacity=".4"></circle>
@@ -83,8 +87,8 @@
                                     <text x="150" y="200" text-anchor="middle" font-family="Acme, sans-serif" font-weight="800" font-size="120" fill="var(--beige)" opacity=".9">
                                         M
 </text>
-                                </svg></button><button aria-label="Vue 2" class="thumbnail" data-product-view="1" aria-pressed="false">
-                                <svg viewBox="0 0 300 360" class="thumbnail-art" role="img" aria-label="Motif graphique de Le Capitaine Marine" preserveAspectRatio="xMidYMid slice">
+                                </svg></button><button class="thumbnail" data-product-view="1" aria-pressed="false" aria-label="Vue 2" data-en-aria-label="View 2">
+                                <svg viewBox="0 0 300 360" class="thumbnail-art" role="img" aria-label="Motif graphique de Le Capitaine Marine" preserveAspectRatio="xMidYMid slice" data-en-aria-label="Graphic pattern for Le Capitaine Marine">
                                     <defs>
                                         <pattern id="p-capitaine-marine-1-illustration-6" width="32" height="32" patternUnits="userSpaceOnUse" patternTransform="rotate(15)">
                                             <circle cx="16" cy="16" r="4.571428571428571" fill="var(--beige)" opacity=".4"></circle>
@@ -96,8 +100,8 @@
                                     <text x="150" y="200" text-anchor="middle" font-family="Acme, sans-serif" font-weight="800" font-size="120" fill="var(--beige)" opacity=".9">
                                         M
 </text>
-                                </svg></button><button aria-label="Vue 3" class="thumbnail" data-product-view="2" aria-pressed="false">
-                                <svg viewBox="0 0 300 360" class="thumbnail-art" role="img" aria-label="Motif graphique de Le Capitaine Marine" preserveAspectRatio="xMidYMid slice">
+                                </svg></button><button class="thumbnail" data-product-view="2" aria-pressed="false" aria-label="Vue 3" data-en-aria-label="View 3">
+                                <svg viewBox="0 0 300 360" class="thumbnail-art" role="img" aria-label="Motif graphique de Le Capitaine Marine" preserveAspectRatio="xMidYMid slice" data-en-aria-label="Graphic pattern for Le Capitaine Marine">
                                     <defs>
                                         <pattern id="p-capitaine-marine-2-illustration-7" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
                                             <circle cx="20" cy="20" r="5.714285714285714" fill="var(--beige)" opacity=".4"></circle>
@@ -114,18 +118,16 @@
                         </div>
                     </div>
                     <div>
-                        <span class="product-label">Dernière pièce</span>
+                        <span class="product-label" data-en="Last piece">Dernière pièce</span>
                         <h1 class="product-title" data-product-name="">Le Capitaine Marine</h1>
-                        <p class="product-price">68,00 $ CAD</p>
-                        <p class="large-paragraph">
-              Un marine profond, une capuche doublée de polar recyclé. Il a déjà vécu, et il est
-              prêt pour la suite. </p>
+                        <p class="product-price" data-en="$68.00 CAD">68,00 $ CAD</p>
+                        <p class="large-paragraph" data-en="Deep navy, a hood lined with recycled fleece. It has already lived a life, and it is ready for what comes next.">Un marine profond, une capuche doublée de polar recyclé. Il a déjà vécu, et il est prêt pour la suite.</p>
                         <dl class="product-details">
                             <div class="social-links">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="detail-icon" aria-hidden="true">
                                     <path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"></path>
                                 </svg>
-                                <dt class="detail-label">État :</dt>
+                                <dt class="detail-label" data-en="Condition:">État :</dt>
                                 <dd>Excellent</dd>
                             </div>
                             <div class="social-links">
@@ -133,48 +135,48 @@
                                     <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path>
                                     <circle cx="12" cy="10" r="3"></circle>
                                 </svg>
-                                <dt class="detail-label">Origine :</dt>
-                                <dd>Sauvé chez Renaissance, Plateau</dd>
+                                <dt class="detail-label" data-en="Origin:">Origine :</dt>
+                                <dd data-en="Rescued from Renaissance, Plateau">Sauvé chez Renaissance, Plateau</dd>
                             </div>
                         </dl>
                         <fieldset class="product-sizes">
-                            <legend class="size-label">Taille</legend>
+                            <legend class="size-label" data-en="Size">Taille</legend>
                             <div class="size-options">
                                 <button aria-pressed="true" class="filter-chip" data-size="L">L</button><button aria-pressed="false" class="filter-chip" data-size="XL">XL</button>
                             </div>
                         </fieldset>
-                        <a class="button-primary product-message-button" data-order-link="" href="/contact/?produit=Le+Capitaine+Marine&amp;taille=L#message">Commander par message</a>
+                        <a class="button-primary product-message-button" data-order-link="" href="/contact/?produit=Le+Capitaine+Marine&amp;taille=L#message" data-en="Order by message">Commander par message</a>
                         <div class="product-benefits">
-                            <h2 class="card-title">Pourquoi c'est cozy</h2>
+                            <h2 class="card-title" data-en="Why it&#x27;s cozy">Pourquoi c'est cozy</h2>
                             <ul class="benefits-list">
                                 <li class="benefit">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="benefit-icon" aria-hidden="true">
                                         <path d="M20 6 9 17l-5-5"></path>
-                                    </svg>Lavé à fond et adouci, sans produits agressifs
+                                    </svg><span data-en="Thoroughly washed and softened, without harsh products">Lavé à fond et adouci, sans produits agressifs</span>
                                 </li>
                                 <li class="benefit">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="benefit-icon" aria-hidden="true">
                                         <path d="M20 6 9 17l-5-5"></path>
-                                    </svg>Coutures vérifiées et renforcées une à une
+                                    </svg><span data-en="Seams checked and reinforced one by one">Coutures vérifiées et renforcées une à une</span>
                                 </li>
                                 <li class="benefit">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="benefit-icon" aria-hidden="true">
                                         <path d="M20 6 9 17l-5-5"></path>
-                                    </svg>Une pièce unique qui évite le dépotoir
+                                    </svg><span data-en="A unique piece kept out of the landfill">Une pièce unique qui évite le dépotoir</span>
                                 </li>
                                 <li class="benefit">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="benefit-icon" aria-hidden="true">
                                         <path d="M20 6 9 17l-5-5"></path>
-                                    </svg>Emballé à la main, sans plastique
+                                    </svg><span data-en="Packaged by hand, without plastic">Emballé à la main, sans plastique</span>
                                 </li>
                             </ul>
                         </div>
                     </div>
                 </div>
-                <h2 class="recommendations-title">Tu pourrais aussi aimer</h2>
+                <h2 class="recommendations-title" data-en="You might also like">Tu pourrais aussi aimer</h2>
                 <div class="recommendations-grid">
                     <a class="product-card" href="/past_pieces/calin-caramel/" data-product-card="" data-product-id="calin-caramel" data-category="hoodies" data-sizes="M|L" data-color="Brun" data-price="62"><div class="product-card-art">
-                            <svg viewBox="0 0 300 360" class="product-card-image" role="img" aria-label="Motif graphique de Le Câlin Caramel" preserveAspectRatio="xMidYMid slice">
+                            <svg viewBox="0 0 300 360" class="product-card-image" role="img" aria-label="Motif graphique de Le Câlin Caramel" preserveAspectRatio="xMidYMid slice" data-en-aria-label="Graphic pattern for Le Câlin Caramel">
                                 <defs>
                                     <pattern id="p-calin-caramel-0-illustration-16" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="rotate(0)">
                                         <rect width="24" height="8" fill="var(--beige)" opacity=".35"></rect>
@@ -186,11 +188,11 @@
                                 <text x="150" y="200" text-anchor="middle" font-family="Acme, sans-serif" font-weight="800" font-size="120" fill="var(--beige)" opacity=".9">
                                     C
 </text>
-                            </svg><span class="product-badge">Pièce unique</span>
+                            </svg><span class="product-badge" data-en="One-of-a-kind piece">Pièce unique</span>
                         </div> <div class="product-card-info">
                             <div class="product-card-copy">
                                 <h3 class="product-card-title">Le Câlin Caramel</h3>
-                                <p class="muted-caption">Chaud comme un chocolat chaud.</p>
+                                <p class="muted-caption" data-en="As warm as hot chocolate.">Chaud comme un chocolat chaud.</p>
                             </div>
                         </div></a>
                 </div>
@@ -212,14 +214,14 @@
                                 <ellipse cx="40" cy="60" rx="5" ry="2.5" fill="var(--caramel)"></ellipse>
                             </svg></span><span class="footer-brand">COZY MANCHOT</span>
                     </div>
-                    <p class="footer-tagline">Quasiment chaud.</p>
+                    <p class="footer-tagline" data-en="Almost warm.">Quasiment chaud.</p>
                 </div>
                 <ul class="footer-navigation">
                     <li>
-                        <a class="footer-link" href="/past_pieces/">Past Pieces</a>
+                        <a class="footer-link" href="/past_pieces/" data-en="Past Pieces">Anciennes pièces</a>
                     </li>
                     <li>
-                        <a class="footer-link" href="/histoire/">Who we are</a>
+                        <a class="footer-link" href="/histoire/" data-en="Who we are">Qui sommes-nous</a>
                     </li>
                     <li>
                         <a class="footer-link" href="/contact/">Contact</a>
@@ -234,7 +236,7 @@
                             </svg> 
               Instagram</a><a href="https://tiktok.com" target="_blank" rel="noreferrer" class="social-link">TikTok</a>
                     </div>
-                    <p>Fait avec ❤️ à Montréal</p>
+                    <p data-en="Made with ❤️ in Montréal">Fait avec ❤️ à Montréal</p>
                     <p class="copyright">© <span data-year="">2026</span> Cozy Manchot</p>
                 </div>
             </div>
