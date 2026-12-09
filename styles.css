@@ -1,9 +1,9 @@
 :root {
     --navy: #1a255d;
-    --beige: #e8dcc7;
+    --beige: #78A7FF;
     --caramel: #b8865c;
     --glacier: #a4d4df;
-    --cream: #f1e8d8;
+    --cream: #FFFFFF;
     --font-sans: "DM Sans", system-ui, sans-serif;
     --font-display: "Acme", sans-serif;
     --background: var(--beige);
@@ -11,7 +11,7 @@
     --card: var(--cream);
     --primary: var(--navy);
     --primary-foreground: var(--beige);
-    --muted: #ddcfb6;
+    --muted: #FFFFFF;
     --muted-foreground: color-mix(in oklab, var(--navy) 75%, var(--beige));
     --accent: var(--caramel);
     --border: color-mix(in oklab, var(--caramel) 45%, var(--beige));
@@ -566,8 +566,9 @@ h4 {
 
 @media (width >= 64rem) {
     .hero-title {
-        font-size: 4.5rem;
+        font-size: 3.5rem;
         line-height: 1.05;
+        color: #ffffff;
     }
 }
 
@@ -613,8 +614,10 @@ h4 {
 
 .button-primary {
     background: var(--navy);
-    color: var(--beige);
+    color: #ffffff;
     box-shadow: var(--shadow-warm);
+    text-shadow: 1px 1px 2px pink;
+    background-color: #1a255d;
 }
 
 .button-primary:hover {
@@ -2044,3 +2047,4 @@ h4 {
     padding-inline: 1.25rem;
     padding-bottom: 4rem;
 }
+
