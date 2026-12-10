@@ -1,6 +1,5 @@
 # Cozy Manchot
 
-
 ## Local development
 
 Use Node.js 22.17+ and Bun.
@@ -11,23 +10,38 @@ bun run dev
 bun run check
 bun run test
 bun run build
-bun run preview
 ```
 
-Vite is only the local preview and build tool. The output is static HTML, CSS, and JavaScript. Deploy the whole `dist` directory to a static host with directory index URLs and a custom `404.html` page.
+Vite previews and builds the ordinary HTML, CSS and JavaScript pages. French is the default regardless of browser language. Only a visitor's explicit FR / EN selection is remembered.
 
-## Public hosting with Cloudflare Pages
+## Public hosting
 
-In Cloudflare, open **Workers & Pages → Create application → Continue to Pages**, then import the GitHub repository `cozymanchot/kasimentchaud`. Use these build settings:
+The live site uses the Cloudflare Worker `kasimentchaud` at `cozymanchot.shop` and `www.cozymanchot.shop`, connected to `cozymanchot/kasimentchaud` on GitHub. Production branch: `main`; root: repository root; build: `bun install --frozen-lockfile && bun run build`; deploy: `npx wrangler deploy`. `wrangler.jsonc` defines the static `dist` assets and the `/api/contact` handler. An editing computer does not need to stay on.
 
-- Production branch: `main`
-- Framework preset: `None` (plain Vite, no React)
-- Root directory: leave blank (repository root)
-- Build command: `bun install --frozen-lockfile && bun run build`
-- Build output directory: `dist`
+## Contact submissions
 
-After the first deployment works at its `pages.dev` address, open the project's **Custom domains → Set up a custom domain** and add `cozymanchot.shop`, then `www.cozymanchot.shop`. With the domain active in the same Cloudflare account, Pages creates the DNS records. Associate each domain through Pages before adding any manual DNS record. Do not point the domain at localhost or a home-computer IP address.
+The intended recipient is `cozymanchot@gmail.com`. The website accepts messages through its own Worker rather than relying on a configured desktop email app. It requires a reply email, subject and message, validates lengths, rejects cross-origin submissions and header injection, and rate-limits submissions. A private D1 record is written before confirming receipt. Submitted text is not rendered as HTML or written to Worker logs.
 
-Cloudflare serves the deployed files, so the editing computer can be off. Future pushes to `main` rebuild the public site automatically. See the official [Git integration](https://developers.cloudflare.com/pages/get-started/git-integration/) and [custom domain](https://developers.cloudflare.com/pages/configuration/custom-domains/) guides.
+See `worker/store.js` for the private inbox schema. Read submissions in **Cloudflare → Storage & databases → D1 → cozy-manchot-contact → Studio**, using:
 
-Product enquiries go through the contact page; there is no cart or checkout. The contact form opens an email draft in the visitor’s email app; the recipient is configured in `data-contact-email` in `contact/index.html`. The website does not send email itself. The newsletter is not connected to a backend.
+```sql
+SELECT id, created_at, email, subject, message, notification_status, provider_message_id
+FROM contact_submissions ORDER BY created_at DESC;
+```
+
+No public endpoint exposes saved submissions. Delete handled messages through D1 when no longer needed. The database intentionally retains submissions if email notification fails; `notification_status` never labels a provider-accepted message as delivered.
+
+Email notification remains disabled until the owner of `cozymanchot@gmail.com` verifies it as a Cloudflare destination address. The form's receipt means the submission was saved, not that Gmail received it. Visitors also have a Gmail compose link (prefilled with their message), a visible email address and a copy button.
+
+To enable direct email notifications later:
+
+1. In Cloudflare **Compute → Email Service → Email Sending**, onboard `cozymanchot.shop` and review the SPF/DKIM/bounce DNS records. This is outbound sending, not Email Routing forwarding. Do not replace existing mail-provider records blindly.
+2. In **Email Routing → Destination addresses**, add `cozymanchot@gmail.com`; its owner must open Cloudflare's verification email.
+3. Add a `send_email` binding named `CONTACT_EMAIL`, restricted with `destination_address: "cozymanchot@gmail.com"`, to `wrangler.jsonc` and redeploy. Use the existing code's sender `contact@cozymanchot.shop` and visitor email only as Reply-To.
+4. Submit an identifiable test. Match `provider_message_id` against **Email Sending → Activity log**. `Sent` means queued; require `Delivered` and inspect Gmail's SMTP `250` response. Check the actual inbox/spam folder with its owner; a provider acceptance ID alone is not evidence of inbox placement. For failure inspect the SMTP response/bounce reason, including IP reputation errors.
+
+Cloudflare docs: [sending bindings](https://developers.cloudflare.com/email-service/configuration/send-bindings/), [destination verification](https://developers.cloudflare.com/email-service/configuration/destination-addresses/), [delivery statuses](https://developers.cloudflare.com/email-service/observability/logs/).
+
+## Logo assets
+
+`public/logo.jpeg` is the untouched original. `public/logo-cropped.png` is a tight crop; `public/logo-transparent.png` removes the paper background using deterministic pixel matting and is used throughout the site. Neither derivative uses generative AI. Both contain pixel data only, without inherited metadata. Reproduce with Pillow: `python tools/prepare-logo.py`.

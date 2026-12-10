@@ -48,7 +48,7 @@ After a merge, both editors should save and commit their local work before updat
 
 ## English and French
 
-The header has an FR / EN switch. A saved choice takes priority; otherwise the visitor’s primary browser language selects English or French, with French as the fallback.
+The header has an FR / EN switch. A saved choice takes priority; otherwise French is always used, regardless of the browser language. Only an explicit FR / EN selection is remembered.
 
 French text stays directly in each HTML page. Its English translation is stored on the same element in `data-en`; translated labels, image descriptions, and metadata use `data-en-aria-label`, `data-en-alt`, and `data-en-content`. Names and product IDs stay unchanged. The contact form also holds both enquiry-message templates. No translation service runs automatically; update translations when requested.
 
@@ -56,6 +56,6 @@ Pinegrow (`pgedit`) and the `?edit` authoring view keep the French source visibl
 
 ## Brand and photo gallery
 
-The shared logo is `public/logo.jpeg`; headers, footers, page mascots, and the browser icon use it. Gallery photos live in `public/gallery/` and each figure, caption, and English translation lives directly in `past_pieces/index.html`. Square thumbnails crop the display with CSS; clicking one opens its unmodified original photo.
+The shared logo is `public/logo-transparent.png` (a deterministic, tightly cropped cutout; the original remains `public/logo.jpeg`); headers, footers, page mascots, and the browser icon use it. Gallery photos live in `public/gallery/` and each figure, caption, and English translation lives directly in `past_pieces/index.html`. Square thumbnails crop the display with CSS; clicking one opens its unmodified original photo.
 
 HTML uses `/public/…` asset paths so Pinegrow can load the files directly. Vite normalizes those paths to `/…` when serving or building the site; production URLs stay unchanged.

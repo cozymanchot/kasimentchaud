@@ -7,3 +7,5 @@ pinegrow.json
 _pgbackup/
 _pginfo/
 *.local-save-tmp
+
+.wrangler/
