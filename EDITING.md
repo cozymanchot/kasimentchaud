@@ -57,3 +57,5 @@ Pinegrow (`pgedit`) and the `?edit` authoring view keep the French source visibl
 ## Brand and photo gallery
 
 The shared logo is `public/logo.jpeg`; headers, footers, page mascots, and the browser icon use it. Gallery photos live in `public/gallery/` and each figure, caption, and English translation lives directly in `past_pieces/index.html`. Square thumbnails crop the display with CSS; clicking one opens its unmodified original photo.
+
+HTML uses `/public/…` asset paths so Pinegrow can load the files directly. Vite normalizes those paths to `/…` when serving or building the site; production URLs stay unchanged.
