@@ -15,6 +15,16 @@ const pages = globSync("**/*.html", {
 
 export default defineConfig({
   appType: "mpa",
+  plugins: [
+    {
+      name: "pinegrow-public-asset-paths",
+      transformIndexHtml: {
+        order: "pre",
+        // Pinegrow serves files from the repository root; Vite serves public/ at /.
+        handler: (html) => html.replace(/((?:src|href)=")\/public\//g, "$1/"),
+      },
+    },
+  ],
   server: { host: "0.0.0.0" },
   build: {
     rolldownOptions: {
