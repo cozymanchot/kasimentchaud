@@ -1,23 +1,24 @@
+/* Surface colors are separate from the warm colors used in product illustrations. */
 :root {
     --navy: #1a255d;
-    --beige: #78A7FF;
+    --beige: #e8dcc7;
     --caramel: #b8865c;
-    --glacier: #a4d4df;
-    --cream: #FFFFFF;
+    --glacier: #cee8f5;
+    --cream: #ffffff;
     --font-sans: "DM Sans", system-ui, sans-serif;
     --font-display: "Acme", sans-serif;
-    --background: var(--beige);
+    --background: #edf7fd;
     --foreground: var(--navy);
     --card: var(--cream);
     --primary: var(--navy);
-    --primary-foreground: var(--beige);
-    --muted: #FFFFFF;
-    --muted-foreground: color-mix(in oklab, var(--navy) 75%, var(--beige));
-    --accent: var(--caramel);
-    --border: color-mix(in oklab, var(--caramel) 45%, var(--beige));
-    --input: color-mix(in oklab, var(--caramel) 50%, var(--beige));
-    --shadow-soft: 0 10px 30px -12px color-mix(in oklab, var(--caramel) 45%, transparent);
-    --shadow-warm: 0 18px 40px -16px color-mix(in oklab, var(--navy) 35%, transparent);
+    --primary-foreground: #ffffff;
+    --muted: #dfedf6;
+    --muted-foreground: #465879;
+    --accent: #3f6b88;
+    --border: #8aa8be;
+    --input: #607f98;
+    --shadow-soft: 0 10px 30px -12px #547c9d45;
+    --shadow-warm: 0 18px 40px -16px #1a255d45;
 }
 
 *,
@@ -324,11 +325,10 @@ h4 {
     font-family: var(--font-display);
     letter-spacing: -0.01em;
     font-weight: 700;
-    font-size: 27px;
 }
 
 :focus-visible {
-    outline: 3px solid var(--caramel);
+    outline: 3px solid var(--accent);
     outline-offset: 3px;
     border-radius: 8px;
 }
@@ -352,7 +352,7 @@ h4 {
     background-color: var(--navy);
     width: auto;
     height: auto;
-    color: var(--beige);
+    color: var(--primary-foreground);
     border-radius: 999px;
     margin: 0;
     padding: 0;
@@ -375,7 +375,7 @@ h4 {
 
 @supports (color: color-mix(in lab, red, red)) {
     .site-header {
-        background-color: color-mix(in oklab, var(--background) 90%, transparent);
+        background-color: color-mix(in oklab, var(--background) 94%, transparent);
     }
 }
 
@@ -402,6 +402,7 @@ h4 {
 
     .header-layout {
         justify-content: space-between;
+        color: var(--navy);
     }
 }
 
@@ -434,6 +435,7 @@ h4 {
         font-size: 1.25rem;
         line-height: 1.4;
         font-family: 'Abel', sans-serif;
+        color: var(--navy);
     }
 }
 
@@ -449,11 +451,12 @@ h4 {
 }
 
 .navigation-link {
-    -webkit-text-decoration-color: var(--caramel);
-    text-decoration-color: var(--caramel);
+    -webkit-text-decoration-color: var(--accent);
+    text-decoration-color: var(--accent);
     text-underline-offset: 8px;
     font-weight: 500;
     text-decoration-thickness: 2px;
+    color: var(--navy);
 }
 
 @media (hover: hover) {
@@ -475,6 +478,7 @@ h4 {
     border: 1px solid var(--border);
     border-radius: 999px;
     padding: 0.125rem;
+    color: var(--navy);
 }
 
 .language-switch button {
@@ -488,7 +492,7 @@ h4 {
 
 .language-switch button[aria-pressed="true"] {
     background-color: var(--navy);
-    color: var(--beige);
+    color: var(--primary-foreground);
 }
 
 .language-switch button:hover {
@@ -568,7 +572,6 @@ h4 {
     .hero-title {
         font-size: 3.5rem;
         line-height: 1.05;
-        color: #ffffff;
     }
 }
 
@@ -616,8 +619,6 @@ h4 {
     background: var(--navy);
     color: #ffffff;
     box-shadow: var(--shadow-warm);
-    text-shadow: 1px 1px 2px pink;
-    background-color: #1a255d;
 }
 
 .button-primary:hover {
@@ -688,7 +689,7 @@ h4 {
 }
 
 .hero-circle {
-    background-color: var(--beige);
+    background-color: var(--primary-foreground);
     border-radius: 999px;
     position: absolute;
     inset: 18%;
@@ -696,7 +697,7 @@ h4 {
 
 @supports (color: color-mix(in lab, red, red)) {
     .hero-circle {
-        background-color: color-mix(in oklab, var(--beige) 70%, transparent);
+        background-color: color-mix(in oklab, var(--background) 70%, transparent);
     }
 }
 
@@ -714,7 +715,7 @@ h4 {
 
 .hero-caption {
     background-color: var(--navy);
-    color: var(--beige);
+    color: var(--primary-foreground);
     border-radius: calc(1.5rem + 12px);
     padding-block: 0.5rem;
     padding-inline: 1rem;
@@ -725,32 +726,24 @@ h4 {
     left: 1rem;
 }
 
-<<<<<<< HEAD
-@media (width >= 64rem) {
-    .hero-art img {
-        inset: 50% auto auto 50%;
-        transform: translate(-50%, -50%);
-    }
-=======
 .hero-logo {
     position: absolute;
-    inset: 8%;
+    inset: 8% 18%;
+    display: grid;
+    place-items: center;
     overflow: hidden;
+    border-radius: 1.5rem;
 }
 
 .hero-penguin {
+    width: 100%;
     height: 100%;
-    width: auto;
-    max-width: none;
-    position: absolute;
-    top: 0;
-    left: 18%;
->>>>>>> 4eb78fb1c010cb48f69ed1695a720952e61cf36f
+    object-fit: contain;
 }
 
 .navy-section {
     background-color: var(--navy);
-    color: var(--beige);
+    color: var(--primary-foreground);
 }
 
 .values-grid {
@@ -826,8 +819,8 @@ h4 {
 
 .text-link {
     text-decoration-line: underline;
-    -webkit-text-decoration-color: var(--caramel);
-    text-decoration-color: var(--caramel);
+    -webkit-text-decoration-color: var(--accent);
+    text-decoration-color: var(--accent);
     text-underline-offset: 4px;
     font-weight: 600;
     text-decoration-thickness: 2px;
@@ -888,7 +881,7 @@ h4 {
 }
 
 .product-badge {
-    background-color: var(--beige);
+    background-color: var(--primary-foreground);
     color: var(--navy);
     border-radius: 999px;
     padding-block: 0.25rem;
@@ -1021,7 +1014,7 @@ h4 {
 .impact-card {
     border-style: solid;
     border-width: 2px;
-    border-color: var(--caramel);
+    border-color: var(--border);
     text-align: center;
     border-radius: calc(1.5rem + 12px);
     padding: 2rem;
@@ -1154,7 +1147,7 @@ h4 {
 }
 
 .newsletter-input {
-    background-color: var(--beige);
+    background-color: var(--primary-foreground);
     padding-block: 0.75rem;
     padding-inline: 1.25rem;
 }
@@ -1179,7 +1172,7 @@ h4 {
 }
 
 .footer-penguin-frame {
-    background-color: var(--beige);
+    background-color: var(--primary-foreground);
     border-radius: 999px;
     padding: 0.25rem;
 }
@@ -1197,7 +1190,7 @@ h4 {
 }
 
 .footer-tagline {
-    color: var(--caramel);
+    color: var(--glacier);
     margin-top: 0.75rem;
     font-family: "Acme", sans-serif;
     font-size: 1.5rem;
@@ -1212,7 +1205,7 @@ h4 {
 
 @media (hover: hover) {
     .footer-link:hover {
-        color: var(--caramel);
+        color: var(--glacier);
     }
 }
 
@@ -1221,6 +1214,7 @@ h4 {
 }
 
 .social-links {
+    flex-wrap: wrap;
     gap: 0.75rem;
     display: flex;
 }
@@ -1228,7 +1222,7 @@ h4 {
 .social-link {
     border-style: solid;
     border-width: 1px;
-    border-color: var(--caramel);
+    border-color: var(--border);
     border-radius: 999px;
     padding-block: 0.5rem;
     padding-inline: 1rem;
@@ -1236,7 +1230,7 @@ h4 {
 
 @media (hover: hover) {
     .social-link:hover {
-        background-color: var(--caramel);
+        background-color: var(--glacier);
     }
 }
 
@@ -1278,6 +1272,7 @@ h4 {
 .page-title {
     font-size: 3rem;
     line-height: 1;
+    color: var(--navy);
 }
 
 .page-intro {
@@ -1327,12 +1322,12 @@ h4 {
 
 @media (hover: hover) {
     .filter-chip:hover {
-        border-color: var(--caramel);
+        border-color: var(--border);
     }
 }
 
 .sort-select {
-    background-color: var(--beige);
+    background-color: var(--primary-foreground);
     border-style: solid;
     border-width: 2px;
     border-radius: 999px;
@@ -1414,7 +1409,7 @@ h4 {
 
 .mission-card {
     background-color: var(--navy);
-    color: var(--beige);
+    color: var(--primary-foreground);
     box-shadow: var(--shadow-warm);
     border-radius: calc(1.5rem + 12px);
     padding: 2rem;
@@ -1475,7 +1470,7 @@ h4 {
 .team-box {
     border-style: solid;
     border-width: 2px;
-    border-color: var(--caramel);
+    border-color: var(--border);
     border-radius: calc(1.5rem + 12px);
     align-items: center;
     gap: 2rem;
@@ -1581,7 +1576,8 @@ h4 {
 }
 
 .form-input {
-    background-color: var(--beige);
+    border-color: var(--input);
+    background-color: var(--primary-foreground);
     border-style: solid;
     border-width: 2px;
     border-radius: calc(1.5rem + 8px);
@@ -1591,6 +1587,7 @@ h4 {
 }
 
 .contact-social-links {
+    flex-wrap: wrap;
     gap: 0.75rem;
     margin-top: 2rem;
     display: flex;
@@ -1698,8 +1695,8 @@ h4 {
 
 .back-link {
     text-decoration-line: underline;
-    -webkit-text-decoration-color: var(--caramel);
-    text-decoration-color: var(--caramel);
+    -webkit-text-decoration-color: var(--accent);
+    text-decoration-color: var(--accent);
     text-underline-offset: 4px;
     font-size: 0.875rem;
     font-weight: 600;
@@ -1960,7 +1957,7 @@ h4 {
 
 .filter-chip[aria-pressed="true"] {
     background: var(--navy);
-    color: var(--beige);
+    color: var(--primary-foreground);
     border-color: var(--navy);
 }
 
@@ -1969,7 +1966,7 @@ h4 {
 }
 
 .thumbnail[aria-pressed="true"] {
-    border-color: var(--caramel);
+    border-color: var(--border);
 }
 
 .mobile-navigation {
@@ -2056,3 +2053,89 @@ h4 {
     padding-bottom: 4rem;
 }
 
+/* New portrait brand mark, shared on every page. */
+.logo-penguin,
+.footer-penguin,
+.story-penguin,
+.success-penguin,
+.shop-empty-penguin {
+    object-fit: contain;
+    border-radius: 0.375rem;
+    flex-shrink: 0;
+}
+
+.logo-penguin {
+    width: 2.25rem;
+    height: 3rem;
+}
+
+.footer-penguin-frame {
+    border-radius: 0.5rem;
+}
+
+.footer-penguin {
+    width: 2rem;
+    height: 2.75rem;
+}
+
+.hero-tagline {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-top: 0.75rem;
+}
+
+.feedback-subtitle {
+    font-family: var(--font-display);
+    font-size: clamp(1.125rem, 2vw, 1.5rem);
+    font-weight: 700;
+    line-height: 1.4;
+    margin-top: 1rem;
+}
+
+.feedback-conjunction {
+    font-weight: 400;
+}
+
+.photo-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.gallery-card {
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 1.25rem;
+    background: var(--card);
+    box-shadow: var(--shadow-soft);
+}
+
+.gallery-photo {
+    display: block;
+    overflow: hidden;
+    cursor: zoom-in;
+}
+
+.gallery-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: center 62%;
+}
+
+.gallery-card figcaption {
+    padding: 1rem 1.25rem;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.product-detail-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}

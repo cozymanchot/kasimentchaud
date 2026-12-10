@@ -53,3 +53,7 @@ The header has an FR / EN switch. A saved choice takes priority; otherwise the v
 French text stays directly in each HTML page. Its English translation is stored on the same element in `data-en`; translated labels, image descriptions, and metadata use `data-en-aria-label`, `data-en-alt`, and `data-en-content`. Names and product IDs stay unchanged. The contact form also holds both enquiry-message templates. No translation service runs automatically; update translations when requested.
 
 Pinegrow (`pgedit`) and the `?edit` authoring view keep the French source visible and disable the language buttons, preventing a saved preview from replacing it with English. The switch remains visible for layout editing. Visitors’ typed messages are never translated when they switch languages.
+
+## Brand and photo gallery
+
+The shared logo is `public/logo.jpeg`; headers, footers, page mascots, and the browser icon use it. Gallery photos live in `public/gallery/` and each figure, caption, and English translation lives directly in `past_pieces/index.html`. Square thumbnails crop the display with CSS; clicking one opens its unmodified original photo.
