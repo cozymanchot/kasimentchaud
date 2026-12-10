@@ -11,7 +11,7 @@ const contactHtml = readFileSync(
 
 function initialize(elements, search = "") {
   const location = { search };
-  const contact = elements["[data-contact-form]"];
+  const contact = elements["[data-feedback-form]"];
   if (contact)
     contact.getAttribute = (name) =>
       contactHtml.match(new RegExp(`${name}="([^"]*)"`))?.[1];
@@ -27,8 +27,7 @@ function initialize(elements, search = "") {
   return location;
 }
 
-test("product enquiries carry the selected size and product name to contact", () => {
-  const orderLink = {};
+test("product size selection does not create website order requests", () => {
   const sizes = ["M", "L"].map((size) => ({
     dataset: { size },
     setAttribute(_name, value) {
@@ -40,26 +39,16 @@ test("product enquiries carry the selected size and product name to contact", ()
   }));
   initialize({
     "[data-product]": {
-      querySelector: (selector) =>
-        selector === "[data-order-link]"
-          ? orderLink
-          : { textContent: "Le Câlin Caramel" },
+      querySelector: () => null,
       querySelectorAll: (selector) => (selector === "[data-size]" ? sizes : []),
     },
   });
-  let destination = new URL(orderLink.href, "https://example.test");
-  assert.equal(destination.pathname, "/contact/");
-  assert.equal(destination.hash, "#message");
-  assert.equal(destination.searchParams.get("produit"), "Le Câlin Caramel");
-  assert.equal(destination.searchParams.get("taille"), "M");
   sizes[1].click();
-  destination = new URL(orderLink.href, "https://example.test");
-  assert.equal(destination.searchParams.get("taille"), "L");
   assert.equal(sizes[0].pressed, "false");
   assert.equal(sizes[1].pressed, "true");
 });
 
-test("contact prefill keeps product details as text and preserves a written message", () => {
+test("feedback never prefills an order from legacy query parameters", () => {
   const message = { value: "" };
   const preview = {};
   const success = { hidden: true };
@@ -72,17 +61,14 @@ test("contact prefill keeps product details as text and preserves a written mess
     },
   };
   const elements = {
-    "[data-contact-form]": contact,
+    "[data-feedback-form]": contact,
     "[data-contact-preview]": preview,
     "[data-contact-success]": success,
   };
   const search =
     "?" + new URLSearchParams({ produit: "Le Câlin Caramel", taille: "L" });
   initialize(elements, search);
-  assert.equal(
-    message.value,
-    "Bonjour! Je souhaite commander Le Câlin Caramel, taille L. Est-ce disponible?",
-  );
+  assert.equal(message.value, "");
   message.value = "Ma question personnelle";
   initialize(elements, search);
   assert.equal(message.value, "Ma question personnelle");

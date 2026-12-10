@@ -98,9 +98,8 @@ newsletterForm?.addEventListener("submit", (event) => {
   document.querySelector("[data-newsletter-success]").hidden = false;
 });
 
-const contactForm = document.querySelector("[data-contact-form]");
-const contactStatus = document.querySelector("[data-contact-status]");
-const gmailLink = document.querySelector("[data-gmail-link]");
+const contactForm = document.querySelector("[data-feedback-form]");
+const contactStatus = document.querySelector("[data-feedback-status]");
 const contactRequestId = contactForm?.querySelector('[name="request_id"]');
 const contactLanguage = contactForm?.querySelector('[name="language"]');
 let contactState = "";
@@ -114,41 +113,9 @@ function updateContactLanguage() {
 }
 languageUpdates.push(updateContactLanguage);
 updateContactLanguage();
-function updateGmailLink() {
-  if (!gmailLink || !contactForm) return;
-  const subject = contactForm.querySelector('[name="subject"]')?.value || "";
-  const body = contactForm.querySelector('[name="message"]')?.value || "";
-  gmailLink.href = `https://mail.google.com/mail/?${new URLSearchParams({
-    view: "cm",
-    fs: "1",
-    to: "cozymanchot@gmail.com",
-    su: subject,
-    body,
-  })}`;
-}
 contactForm?.addEventListener("input", () => {
   if (contactRequestId) contactRequestId.value = "";
-  updateGmailLink();
 });
-const enquiry = new URLSearchParams(window.location.search);
-const message = contactForm?.querySelector('[name="message"]');
-let generatedMessage = "";
-function updateEnquiryLanguage() {
-  if (!message || !enquiry.get("produit")) return;
-  if (message.value && message.value !== generatedMessage) return;
-  const size = enquiry.get("taille");
-  const template = contactForm.getAttribute(
-    `data-enquiry-${size ? "size-" : ""}template-${language}`,
-  );
-  generatedMessage = template.replace(/\{(product|size)\}/g, (_match, field) =>
-    field === "product" ? enquiry.get("produit") : size,
-  );
-  message.value = generatedMessage;
-  updateGmailLink();
-}
-languageUpdates.push(updateEnquiryLanguage);
-updateEnquiryLanguage();
-updateGmailLink();
 let contactSubmitting = false;
 contactForm?.addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -277,7 +244,6 @@ if (shop) {
 
 const productPage = document.querySelector("[data-product]");
 if (productPage) {
-  const orderLink = productPage.querySelector("[data-order-link]");
   const sizeButtons = Array.from(productPage.querySelectorAll("[data-size]"));
   let selectedSize = sizeButtons[0]?.dataset.size || "";
 
@@ -287,15 +253,6 @@ if (productPage) {
         "aria-pressed",
         String(button.dataset.size === selectedSize),
       );
-    }
-    if (orderLink) {
-      const query = new URLSearchParams({
-        produit: productPage
-          .querySelector("[data-product-name]")
-          .textContent.trim(),
-      });
-      if (selectedSize) query.set("taille", selectedSize);
-      orderLink.href = `/contact/?${query}#message`;
     }
   }
 

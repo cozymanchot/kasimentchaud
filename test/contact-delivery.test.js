@@ -5,7 +5,7 @@ import vm from "node:vm";
 import { DatabaseSync } from "node:sqlite";
 import worker from "../worker/index.js";
 
-const url = "https://cozymanchot.shop/api/contact";
+const url = "https://cozymanchot.shop/api/feedback";
 function request(fields = {}, options = {}) {
   return new Request(url, {
     method: "POST",
@@ -16,8 +16,6 @@ function request(fields = {}, options = {}) {
       ...options.headers,
     },
     body: new URLSearchParams({
-      email: "visitor@example.com",
-      subject: "Café & couverture",
       message: "Bonjour <script>test</script>\nMerci!",
       ...fields,
     }),
@@ -60,33 +58,38 @@ function environment(overrides = {}) {
   };
 }
 
-test("Worker sends only to the configured Gmail address and keeps visitor email in Reply-To", async () => {
+test("one-way feedback sends only to Cozy Manchot and never stores or forwards supplied identity fields", async () => {
   const env = environment();
   const response = await worker.fetch(
-    request({ to: "attacker@example.com", from: "attacker@example.com" }),
+    request({
+      to: "attacker@example.com",
+      from: "attacker@example.com",
+      email: "visitor@example.com",
+      replyTo: "visitor@example.com",
+    }),
     env,
   );
   assert.equal(response.status, 202);
   const { receiptId } = await response.json();
   const stored = env.database
-    .prepare("SELECT * FROM contact_submissions WHERE id=?")
+    .prepare("SELECT * FROM feedback_submissions WHERE id=?")
     .get(receiptId);
-  assert.equal(stored.email, "visitor@example.com");
+  assert.equal(stored.email, undefined);
+  assert.equal(stored.ip, undefined);
+  assert.ok(!JSON.stringify(stored).includes("visitor@example.com"));
   assert.equal(stored.notification_status, "email-accepted");
   assert.equal(stored.provider_message_id, "accepted-123");
   assert.equal(env.messages[0].to, "cozymanchot@gmail.com");
-  assert.equal(env.messages[0].from.email, "contact@cozymanchot.shop");
-  assert.equal(env.messages[0].replyTo, "visitor@example.com");
-  assert.equal(env.messages[0].subject, "[Cozy Manchot] Café & couverture");
+  assert.equal(env.messages[0].from.email, "noreply@cozymanchot.shop");
+  assert.equal(env.messages[0].replyTo, undefined);
+  assert.ok(!JSON.stringify(env.messages[0]).includes("visitor@example.com"));
+  assert.equal(env.messages[0].subject, "Commentaires du site — Cozy Manchot");
   assert.ok(env.messages[0].text.includes("<script>test</script>"));
   assert.equal(env.messages[0].html, undefined);
 });
-test("Worker rejects cross-origin submissions, malformed addresses, header injection, bots and oversized fields", async () => {
+test("Worker rejects cross-origin submissions, header injection, bots and oversized fields", async () => {
   for (const req of [
     request({}, { headers: { Origin: "https://attacker.example" } }),
-    request({ email: "bad" }),
-    request({ email: "visitor@example.com\r\nBcc:a@b.com" }),
-    request({ subject: "One\nTwo" }),
     request({ website: "https://spam.example" }),
     request({ message: "x".repeat(5001) }),
   ]) {
@@ -155,7 +158,7 @@ test("message receipt survives missing email configuration and provider rejectio
     assert.equal(response.status, 202);
     const { receiptId } = await response.json();
     const row = env.database
-      .prepare("SELECT * FROM contact_submissions WHERE id=?")
+      .prepare("SELECT * FROM feedback_submissions WHERE id=?")
       .get(receiptId);
     assert.ok(row.message.includes("Bonjour"));
     assert.equal(row.provider_message_id, null);
@@ -183,7 +186,7 @@ test("native forms without JavaScript receive a real success or failure response
   const req = request({}, { headers: { Accept: "text/html" } });
   const response = await worker.fetch(req, env);
   assert.equal(response.status, 202);
-  assert.match(await response.text(), /Message reçu/);
+  assert.match(await response.text(), /Commentaires reçus/);
 });
 
 function initializeContact(fetchImpl) {
@@ -195,7 +198,6 @@ function initializeContact(fetchImpl) {
   const button = { disabled: false };
   const attrs = {};
   const status = { hidden: true, getAttribute: (key) => key };
-  const gmail = {};
   const listeners = {};
   const form = {
     action: url,
@@ -227,15 +229,14 @@ function initializeContact(fetchImpl) {
         documentElement: { lang: "fr" },
         querySelector: (selector) =>
           ({
-            "[data-contact-form]": form,
-            "[data-contact-status]": status,
-            "[data-gmail-link]": gmail,
+            "[data-feedback-form]": form,
+            "[data-feedback-status]": status,
           })[selector] ?? null,
         querySelectorAll: () => [],
       },
     },
   );
-  return { fields, button, attrs, status, gmail, form, listeners };
+  return { fields, button, attrs, status, form, listeners };
 }
 test("form shows pending status, prevents duplicate sends and only confirms a successful server response", async () => {
   let resolve,
@@ -276,10 +277,6 @@ test("form preserves the message for network errors, invalid success responses a
     assert.equal(page.button.disabled, false);
     assert.match(page.status.textContent, /data-(error|limited)-fr/);
     assert.equal(page.fields.message.value, "Ma question & mes mots");
-    const fallback = new URL(page.gmail.href);
-    assert.equal(fallback.origin, "https://mail.google.com");
-    assert.equal(fallback.searchParams.get("to"), "cozymanchot@gmail.com");
-    assert.equal(fallback.searchParams.get("body"), page.fields.message.value);
   }
 });
 
@@ -310,8 +307,46 @@ test("retries with the same request ID save and notify only once", async () => {
   assert.equal(env.messages.length, 1);
   assert.equal(
     env.database
-      .prepare("SELECT count(*) AS total FROM contact_submissions")
+      .prepare("SELECT count(*) AS total FROM feedback_submissions")
       .get().total,
     1,
   );
+});
+
+test("the retired order/contact endpoint refuses cached forms without storing their email", async () => {
+  const env = environment();
+  const old = request({ email: "visitor@example.com" });
+  const response = await worker.fetch(
+    new Request("https://cozymanchot.shop/api/contact", old),
+    env,
+  );
+  assert.equal(response.status, 410);
+  assert.equal(env.messages.length, 0);
+  assert.equal(
+    env.database
+      .prepare("SELECT count(*) AS total FROM sqlite_master WHERE type='table'")
+      .get().total,
+    0,
+  );
+});
+
+test("feedback title is fixed on the server even when the browser submits a forged title", async () => {
+  const env = environment();
+  const response = await worker.fetch(
+    request({
+      subject: "Hacked subject\r\nBcc: attacker@example.com",
+      title: "Forged title",
+    }),
+    env,
+  );
+  assert.equal(response.status, 202);
+  const { receiptId } = await response.json();
+  assert.equal(
+    env.database
+      .prepare("SELECT subject FROM feedback_submissions WHERE id=?")
+      .get(receiptId).subject,
+    "Commentaires du site — Cozy Manchot",
+  );
+  assert.equal(env.messages[0].subject, "Commentaires du site — Cozy Manchot");
+  assert.equal(env.messages[0].replyTo, undefined);
 });

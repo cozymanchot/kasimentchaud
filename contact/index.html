@@ -7,7 +7,7 @@
         <title>Contact — Cozy Manchot</title>
         <meta property="og:type" content="website"/>
         <meta name="twitter:card" content="summary_large_image"/>
-        <meta name="description" content="Contactez-nous au sujet d’une pièce, d’une commande ou pour nous faire part de vos commentaires." data-en-content="Contact us about a piece, an order, or your feedback."/>
+        <meta name="description" content="Écrivez-nous directement par courriel ou transmettez vos commentaires sans fournir votre adresse courriel." data-en-content="Email us directly or send one-way feedback without providing your email address."/>
         <meta property="og:title" content="Contact — Cozy Manchot"/>
         <meta property="og:description" content="Une question? La colonie te répond." data-en-content="Have a question? The colony answers."/>
         <link rel="preconnect" href="https://fonts.googleapis.com"/>
@@ -48,32 +48,29 @@
             <div class="contact-page">
                 <section>
                     <h1 class="page-title" data-en="Contact us:">Contactez-nous :</h1>
-                    <p class="feedback-subtitle"><span data-en="PLACE ORDERS">PASSER DES COMMANDES</span> <span class="feedback-conjunction" data-en="or">ou</span> <span data-en="SEND FEEDBACK">ENVOYER DES COMMENTAIRES</span></p>
-                    <p class="team-description" data-en="Use the section below to send us feedback!">Utilisez la section ci-dessous pour nous envoyer des commentaires !</p>
-                    <p class="team-description"><span data-en="If you want to order a piece, describe the style and design you would like, and refer to">Si c’est pour commander une pièce, décrivez le style et le design souhaités, et référez-vous à</span> « <a class="text-link" href="/past_pieces/" data-en="Our creations">Nos créations</a> » <span data-en="to see all our previously created products.">pour voir l’ensemble de nos produits créés auparavant.</span></p>
-                    <form id="message" class="contact-form" action="/api/contact" method="post" data-contact-form="" data-enquiry-template-fr="Bonjour! Je souhaite commander {product}. Est-ce disponible?" data-enquiry-template-en="Hello! I would like to order {product}. Is it available?" data-enquiry-size-template-fr="Bonjour! Je souhaite commander {product}, taille {size}. Est-ce disponible?" data-enquiry-size-template-en="Hello! I would like to order {product}, size {size}. Is it available?" data-contact-email="cozymanchot@gmail.com">
+                    <div id="contact-direct" class="contact-email-options">
+                        <h2 class="feedback-subtitle" data-en="Contact us by email">Nous contacter par courriel</h2>
+                        <p class="team-description" data-en="For an order or a conversation, copy our address into your own email app and write to us directly.">Pour une commande ou une conversation, copiez notre adresse dans votre application de courriel et écrivez-nous directement.</p>
+                        <p class="contact-email-address">cozymanchot@gmail.com</p>
+                        <button type="button" class="button-outline" data-copy-email="" data-en="Copy email address">Copier l’adresse courriel</button>
+                    </div>
+                    <h2 class="feedback-subtitle" data-en="Send feedback">Envoyer des commentaires</h2>
+                    <p class="team-description" data-en="This form is for one-way feedback only. It does not ask for your email address, and we cannot reply. To receive a response, email us directly using the address above.">Ce formulaire sert uniquement à nous transmettre vos commentaires. Il ne demande pas votre adresse courriel et ne permet pas de réponse. Pour recevoir une réponse, écrivez-nous directement à l’adresse ci-dessus.</p>
+                    <form id="feedback" class="contact-form" action="/api/feedback" method="post" data-feedback-form="">
                         <input type="hidden" name="language" value="fr">
                         <input type="hidden" name="request_id" value="">
                         <div class="contact-honeypot" aria-hidden="true"><label>Site web<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-                        <label class="form-field"><span class="form-label" data-en="Your email">Votre courriel</span><input type="email" name="email" required="" maxlength="254" autocomplete="email" class="form-input"></label>
-                        <label class="form-field"><span class="form-label" data-en="Subject">Objet</span><input type="text" name="subject" required="" maxlength="160" class="form-input"></label>
+                        <p class="muted-caption" data-en="Subject: Website feedback — Cozy Manchot">Objet : Commentaires du site — Cozy Manchot</p>
                         <label class="form-field"><span class="form-label">Message</span><textarea name="message" required="" maxlength="5000" rows="5" class="form-input"></textarea></label>
-                        <button type="submit" class="button-primary" data-en="Send message">Envoyer le message</button>
+                        <button type="submit" class="button-primary" data-en="Send feedback">Envoyer les commentaires</button>
                     </form>
-                    <p class="contact-status" data-contact-status="" role="status" aria-live="polite" hidden=""
+                    <p class="contact-status" data-feedback-status="" role="status" aria-live="polite" hidden=""
                         data-sending-fr="Envoi en cours…" data-sending-en="Sending…"
-                        data-success-fr="Message reçu par Cozy Manchot. Merci !" data-success-en="Message received by Cozy Manchot. Thank you!"
-                        data-error-fr="L’envoi n’a pas pu être confirmé. Votre message est conservé. Réessayez ou utilisez Gmail ci-dessous." data-error-en="Sending could not be confirmed. Your message is preserved. Try again or use Gmail below."
+                        data-success-fr="Commentaires reçus par Cozy Manchot. Merci !" data-success-en="Feedback received by Cozy Manchot. Thank you!"
+                        data-error-fr="L’envoi n’a pas pu être confirmé. Votre message est conservé. Réessayez ou écrivez-nous directement." data-error-en="Sending could not be confirmed. Your message is preserved. Try again or email us directly."
                         data-limited-fr="Veuillez patienter une minute avant de réessayer. Votre message est conservé." data-limited-en="Please wait a minute before trying again. Your message is preserved."
                         data-copied-fr="Adresse courriel copiée." data-copied-en="Email address copied."
                         data-copy-error-fr="Copiez cette adresse : cozymanchot@gmail.com" data-copy-error-en="Copy this address: cozymanchot@gmail.com"></p>
-                    <div class="contact-email-options">
-                        <p><span data-en="You can also write to us directly:">Vous pouvez aussi nous écrire directement :</span> <a class="text-link" href="mailto:cozymanchot@gmail.com">cozymanchot@gmail.com</a></p>
-                        <div class="contact-email-actions">
-                            <a class="button-outline" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=cozymanchot%40gmail.com" data-gmail-link="" target="_blank" rel="noopener noreferrer" data-en="Open Gmail ↗">Ouvrir Gmail ↗</a>
-                            <button type="button" class="button-outline" data-copy-email="" data-en="Copy email address">Copier l’adresse courriel</button>
-                        </div>
-                    </div>
                     <div class="contact-social-links">
                         <a href="https://www.instagram.com/cozy_manchot/" target="_blank" rel="noopener noreferrer" class="button-outline">Instagram</a>
                         <a href="https://www.linkedin.com/in/cozy-manchot-864ba1448/" target="_blank" rel="noopener noreferrer" class="button-outline">LinkedIn</a>

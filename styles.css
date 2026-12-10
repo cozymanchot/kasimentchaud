@@ -2176,3 +2176,15 @@ h4 {
     opacity: 0.65;
     cursor: wait;
 }
+
+.contact-email-address {
+    font-weight: 700;
+    font-size: 1.125rem;
+    overflow-wrap: anywhere;
+    margin-block: 1rem;
+    user-select: all;
+}
+
+.contact-email-options + .feedback-subtitle {
+    margin-top: 3rem;
+}

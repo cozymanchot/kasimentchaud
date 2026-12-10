@@ -87,13 +87,18 @@ test("the latest copy keeps the brand name, gallery link and direct contact beha
   const contact = pages.find((page) => page.file === "contact/index.html").html;
   assert.match(home, /<h1 class="hero-title">COZY MANCHOT<\/h1>/);
   assert.doesNotMatch(contact, /\[https:\/\/\]|PLAÇER/);
-  assert.ok(contact.includes('data-contact-email="cozymanchot@gmail.com"'));
-  assert.match(
-    contact,
-    /<a[^>]*href="\/past_pieces\/"[^>]*>Nos créations<\/a>/,
+  assert.ok(contact.includes('id="contact-direct"'));
+  assert.ok(contact.includes('action="/api/feedback"'));
+  assert.ok(contact.includes('data-en="Send feedback"'));
+  assert.ok(
+    contact.includes('class="contact-email-address">cozymanchot@gmail.com'),
   );
-  assert.ok(contact.includes('data-en="SEND FEEDBACK"'));
-  assert.ok(contact.includes('data-en="Send message"'));
+  assert.doesNotMatch(
+    contact,
+    /type="email"|name="email"|name="subject"|data-enquiry|data-gmail-link|mailto:/,
+  );
+  for (const page of pages)
+    assert.doesNotMatch(page.html, /data-order-link|\/contact\/\?produit=/);
 });
 
 function luminance(hex) {

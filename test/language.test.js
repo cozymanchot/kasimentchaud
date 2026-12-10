@@ -82,7 +82,7 @@ function initialize({
         return (
           {
             "[data-language-switch]": switcher,
-            "[data-contact-form]": contact,
+            "[data-feedback-form]": contact,
           }[selector] ?? null
         );
       },
@@ -159,7 +159,7 @@ test("Pinegrow and authoring previews keep the editable French source intact", (
   }
 });
 
-test("generated enquiries follow the chosen language without translating a visitor's written message", () => {
+test("language changes leave one-way feedback untouched and ignore old order parameters", () => {
   for (const size of ["L", ""]) {
     const message = { value: "" };
     const contact = {
@@ -175,15 +175,9 @@ test("generated enquiries follow the chosen language without translating a visit
       search: "?" + query,
       contact,
     });
-    assert.equal(
-      message.value,
-      `Hello! I would like to order Le Câlin Caramel${size ? ", size L" : ""}. Is it available?`,
-    );
+    assert.equal(message.value, "");
     page.buttons[0].click();
-    assert.equal(
-      message.value,
-      `Bonjour! Je souhaite commander Le Câlin Caramel${size ? ", taille L" : ""}. Est-ce disponible?`,
-    );
+    assert.equal(message.value, "");
     message.value =
       "My own message <strong>must stay text</strong> & keep my words.";
     page.buttons[1].click();
