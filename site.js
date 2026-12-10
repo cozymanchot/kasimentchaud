@@ -35,9 +35,6 @@ for (const attribute of [
 // Keep the source language in Pinegrow so saving a preview cannot overwrite that source.
 let language = "fr";
 if (!visualEditing) {
-  const primaryLanguage =
-    window.navigator?.languages?.[0] || window.navigator?.language || "fr";
-  language = /^en(?:-|$)/i.test(primaryLanguage) ? "en" : "fr";
   try {
     const saved = window.localStorage.getItem(languagePreferenceKey);
     if (saved === "fr" || saved === "en") language = saved;
@@ -102,6 +99,37 @@ newsletterForm?.addEventListener("submit", (event) => {
 });
 
 const contactForm = document.querySelector("[data-contact-form]");
+const contactStatus = document.querySelector("[data-contact-status]");
+const gmailLink = document.querySelector("[data-gmail-link]");
+const contactRequestId = contactForm?.querySelector('[name="request_id"]');
+const contactLanguage = contactForm?.querySelector('[name="language"]');
+let contactState = "";
+function updateContactLanguage() {
+  if (contactLanguage) contactLanguage.value = language;
+  if (contactStatus && contactState) {
+    contactStatus.textContent = contactStatus.getAttribute(
+      `data-${contactState}-${language}`,
+    );
+  }
+}
+languageUpdates.push(updateContactLanguage);
+updateContactLanguage();
+function updateGmailLink() {
+  if (!gmailLink || !contactForm) return;
+  const subject = contactForm.querySelector('[name="subject"]')?.value || "";
+  const body = contactForm.querySelector('[name="message"]')?.value || "";
+  gmailLink.href = `https://mail.google.com/mail/?${new URLSearchParams({
+    view: "cm",
+    fs: "1",
+    to: "cozymanchot@gmail.com",
+    su: subject,
+    body,
+  })}`;
+}
+contactForm?.addEventListener("input", () => {
+  if (contactRequestId) contactRequestId.value = "";
+  updateGmailLink();
+});
 const enquiry = new URLSearchParams(window.location.search);
 const message = contactForm?.querySelector('[name="message"]');
 let generatedMessage = "";
@@ -116,21 +144,65 @@ function updateEnquiryLanguage() {
     field === "product" ? enquiry.get("produit") : size,
   );
   message.value = generatedMessage;
+  updateGmailLink();
 }
 languageUpdates.push(updateEnquiryLanguage);
 updateEnquiryLanguage();
-contactForm?.addEventListener("submit", (event) => {
+updateGmailLink();
+let contactSubmitting = false;
+contactForm?.addEventListener("submit", async (event) => {
   event.preventDefault();
-  const recipient = contactForm.dataset?.contactEmail;
-  if (recipient) {
-    const subject = contactForm.querySelector('[name="subject"]')?.value || "";
-    window.location.href = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message.value)}`;
+  if (visualEditing || contactSubmitting || !contactForm.reportValidity())
     return;
+  if (contactRequestId && !contactRequestId.value)
+    contactRequestId.value = crypto.randomUUID();
+  contactSubmitting = true;
+  const button = contactForm.querySelector('[type="submit"]');
+  button.disabled = true;
+  contactForm.setAttribute("aria-busy", "true");
+  contactState = "sending";
+  contactStatus.hidden = false;
+  updateContactLanguage();
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 20000);
+  try {
+    const response = await fetch(contactForm.action, {
+      method: "POST",
+      body: new FormData(contactForm),
+      headers: { Accept: "application/json" },
+      signal: controller.signal,
+    });
+    const result = await response.json();
+    if (!response.ok || result.ok !== true || !result.receiptId) {
+      contactState = response.status === 429 ? "limited" : "error";
+      return;
+    }
+    contactState = "success";
+    contactForm.hidden = true;
+  } catch {
+    contactState = "error";
+  } finally {
+    clearTimeout(timeout);
+    contactSubmitting = false;
+    button.disabled = false;
+    contactForm.setAttribute("aria-busy", "false");
+    updateContactLanguage();
   }
-  contactForm.hidden = true;
-  document.querySelector("[data-contact-preview]").textContent = message.value;
-  document.querySelector("[data-contact-success]").hidden = false;
 });
+document
+  .querySelector("[data-copy-email]")
+  ?.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText("cozymanchot@gmail.com");
+      contactState = "copied";
+    } catch {
+      contactState = "copy-error";
+    }
+    if (contactStatus) {
+      contactStatus.hidden = false;
+      updateContactLanguage();
+    }
+  });
 
 const shop = document.querySelector("[data-shop]");
 if (shop) {

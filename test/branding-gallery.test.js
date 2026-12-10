@@ -43,7 +43,9 @@ test("every footer and the contact section use each real social profile once", (
 test("the same new logo is used for site branding and the browser icon on every page", () => {
   for (const { file, html } of pages) {
     assert.ok(
-      html.includes('rel="icon" href="/public/logo.jpeg" type="image/jpeg"'),
+      html.includes(
+        'rel="icon" href="/public/logo-transparent.png" type="image/png"',
+      ),
       file,
     );
     const logos =
@@ -52,7 +54,7 @@ test("the same new logo is used for site branding and the browser icon on every 
       ) ?? [];
     assert.ok(logos.length >= 2, file);
     for (const logo of logos)
-      assert.ok(logo.includes('src="/public/logo.jpeg"'), file);
+      assert.ok(logo.includes('src="/public/logo-transparent.png"'), file);
     assert.doesNotMatch(
       html,
       /<svg\b[^>]*class="(?:logo-penguin|footer-penguin|story-penguin|success-penguin|shop-empty-penguin)"/,
@@ -80,7 +82,7 @@ test("all seven real gallery photos have bilingual captions and full-size links"
   assert.doesNotMatch(html, /data-product-card|data-price|data-sizes/);
 });
 
-test("the latest copy keeps the brand name, gallery link and email-draft behavior intact", () => {
+test("the latest copy keeps the brand name, gallery link and direct contact behavior intact", () => {
   const home = pages.find((page) => page.file === "index.html").html;
   const contact = pages.find((page) => page.file === "contact/index.html").html;
   assert.match(home, /<h1 class="hero-title">COZY MANCHOT<\/h1>/);
@@ -91,7 +93,7 @@ test("the latest copy keeps the brand name, gallery link and email-draft behavio
     /<a[^>]*href="\/past_pieces\/"[^>]*>Nos créations<\/a>/,
   );
   assert.ok(contact.includes('data-en="SEND FEEDBACK"'));
-  assert.ok(contact.includes('data-en="Open an email draft ↗"'));
+  assert.ok(contact.includes('data-en="Send message"'));
 });
 
 function luminance(hex) {

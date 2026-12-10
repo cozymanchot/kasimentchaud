@@ -101,9 +101,9 @@ function initialize({
   return { root, heading, label, description, buttons, switcher, storage };
 }
 
-test("primary English is detected; French and unsupported primary languages use French", () => {
+test("French is the default for every browser language", () => {
   for (const primary of ["en", "en-CA", "EN-gb"]) {
-    assert.equal(initialize({ primary }).root.lang, "en");
+    assert.equal(initialize({ primary }).root.lang, "fr");
   }
   for (const primary of ["fr", "fr-CA", "fr-FR", "de-DE", "es", ""]) {
     const page = initialize({ primary });
@@ -141,11 +141,11 @@ test("switching languages updates text, metadata and accessibility labels and re
   );
 });
 
-test("blocking browser storage does not break detection or manual switching", () => {
+test("blocking browser storage keeps French default and manual switching available", () => {
   const page = initialize({ primary: "en-CA", blocked: true });
-  assert.equal(page.root.lang, "en");
-  page.buttons[0].click();
   assert.equal(page.root.lang, "fr");
+  page.buttons[1].click();
+  assert.equal(page.root.lang, "en");
 });
 
 test("Pinegrow and authoring previews keep the editable French source intact", () => {
@@ -162,10 +162,19 @@ test("Pinegrow and authoring previews keep the editable French source intact", (
 test("generated enquiries follow the chosen language without translating a visitor's written message", () => {
   for (const size of ["L", ""]) {
     const message = { value: "" };
-    const contact = { querySelector: () => message, addEventListener() {} };
+    const contact = {
+      querySelector: (selector) =>
+        selector === '[name="message"]' ? message : null,
+      addEventListener() {},
+    };
     const query = new URLSearchParams({ produit: "Le Câlin Caramel" });
     if (size) query.set("taille", size);
-    const page = initialize({ primary: "en-CA", search: "?" + query, contact });
+    const page = initialize({
+      primary: "en-CA",
+      saved: "en",
+      search: "?" + query,
+      contact,
+    });
     assert.equal(
       message.value,
       `Hello! I would like to order Le Câlin Caramel${size ? ", size L" : ""}. Is it available?`,
