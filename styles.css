@@ -2129,12 +2129,6 @@ h4 {
     object-position: center 62%;
 }
 
-.gallery-card figcaption {
-    padding: 1rem 1.25rem;
-    font-weight: 600;
-    line-height: 1.5;
-}
-
 .product-detail-row {
     display: flex;
     flex-wrap: wrap;

@@ -55,22 +55,17 @@
                         <button type="button" class="button-outline" data-copy-email="" data-en="Copy email address">Copier l’adresse courriel</button>
                     </div>
                     <h2 class="feedback-subtitle" data-en="Send feedback">Envoyer des commentaires</h2>
-                    <p class="team-description" data-en="This form is for one-way feedback only. It does not ask for your email address, and we cannot reply. To receive a response, email us directly using the address above.">Ce formulaire sert uniquement à nous transmettre vos commentaires. Il ne demande pas votre adresse courriel et ne permet pas de réponse. Pour recevoir une réponse, écrivez-nous directement à l’adresse ci-dessus.</p>
+                    <p class="team-description" data-en="This form is for one-way feedback only. It does not allow a reply. To receive a response, email us directly using the address above.">Ce formulaire sert uniquement à nous transmettre vos commentaires. Il ne permet pas de réponse. Pour recevoir une réponse, écrivez-nous directement à l&rsquo;adresse ci-dessus.</p>
                     <form id="feedback" class="contact-form" action="/api/feedback" method="post" data-feedback-form="">
                         <input type="hidden" name="language" value="fr">
                         <input type="hidden" name="request_id" value="">
-                        <div class="contact-honeypot" aria-hidden="true"><label>Site web<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-                        <p class="muted-caption" data-en="Subject: Website feedback — Cozy Manchot">Objet : Commentaires du site — Cozy Manchot</p>
+                        <div class="contact-honeypot" aria-hidden="true">
+                            <label>Site web<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+                        </div>
                         <label class="form-field"><span class="form-label">Message</span><textarea name="message" required="" maxlength="5000" rows="5" class="form-input"></textarea></label>
                         <button type="submit" class="button-primary" data-en="Send feedback">Envoyer les commentaires</button>
                     </form>
-                    <p class="contact-status" data-feedback-status="" role="status" aria-live="polite" hidden=""
-                        data-sending-fr="Envoi en cours…" data-sending-en="Sending…"
-                        data-success-fr="Commentaires reçus par Cozy Manchot. Merci !" data-success-en="Feedback received by Cozy Manchot. Thank you!"
-                        data-error-fr="L’envoi n’a pas pu être confirmé. Votre message est conservé. Réessayez ou écrivez-nous directement." data-error-en="Sending could not be confirmed. Your message is preserved. Try again or email us directly."
-                        data-limited-fr="Veuillez patienter une minute avant de réessayer. Votre message est conservé." data-limited-en="Please wait a minute before trying again. Your message is preserved."
-                        data-copied-fr="Adresse courriel copiée." data-copied-en="Email address copied."
-                        data-copy-error-fr="Copiez cette adresse : cozymanchot@gmail.com" data-copy-error-en="Copy this address: cozymanchot@gmail.com"></p>
+                    <p class="contact-status" data-feedback-status="" role="status" aria-live="polite" hidden="" data-sending-fr="Envoi en cours…" data-sending-en="Sending…" data-success-fr="Commentaires reçus par Cozy Manchot. Merci !" data-success-en="Feedback received by Cozy Manchot. Thank you!" data-error-fr="L’envoi n’a pas pu être confirmé. Votre message est conservé. Réessayez ou écrivez-nous directement." data-error-en="Sending could not be confirmed. Your message is preserved. Try again or email us directly." data-limited-fr="Veuillez patienter une minute avant de réessayer. Votre message est conservé." data-limited-en="Please wait a minute before trying again. Your message is preserved." data-copied-fr="Adresse courriel copiée." data-copied-en="Email address copied." data-copy-error-fr="Copiez cette adresse : cozymanchot@gmail.com" data-copy-error-en="Copy this address: cozymanchot@gmail.com"></p>
                     <div class="contact-social-links">
                         <a href="https://www.instagram.com/cozy_manchot/" target="_blank" rel="noopener noreferrer" class="button-outline">Instagram</a>
                         <a href="https://www.linkedin.com/in/cozy-manchot-864ba1448/" target="_blank" rel="noopener noreferrer" class="button-outline">LinkedIn</a>

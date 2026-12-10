@@ -62,7 +62,7 @@ test("the same new logo is used for site branding and the browser icon on every 
   }
 });
 
-test("all seven real gallery photos have bilingual captions and full-size links", () => {
+test("all seven real gallery photos have bilingual descriptions and full-size links", () => {
   const html = pages.find(
     (page) => page.file === "past_pieces/index.html",
   ).html;
@@ -70,10 +70,11 @@ test("all seven real gallery photos have bilingual captions and full-size links"
   assert.equal(photos.length, 7);
   assert.equal((html.match(/<figure class="gallery-card">/g) ?? []).length, 7);
   assert.equal(
-    (html.match(/<figcaption data-en="[^"]+">[^<]+<\/figcaption>/g) ?? [])
+    (html.match(/data-en-title="[^"]+"/g) ?? [])
       .length,
     7,
   );
+  assert.doesNotMatch(html, /<figcaption/);
   for (const photo of photos) {
     const url = "/" + photo;
     assert.ok(html.includes(`href="${url}"`), url);
