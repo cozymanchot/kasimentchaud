@@ -159,6 +159,7 @@ contactForm?.addEventListener("submit", async (event) => {
 const copyEmailButton = document.querySelector("[data-copy-email]");
 const copyEmailStatus = document.querySelector("[data-copy-email-status]");
 let copyEmailState = "";
+let copyEmailTimeout;
 function updateCopyEmailLanguage() {
   if (copyEmailStatus && copyEmailState) {
     copyEmailStatus.textContent = copyEmailStatus.getAttribute(
@@ -190,6 +191,7 @@ function copyEmailFallback(address) {
 
 copyEmailButton?.addEventListener("click", async () => {
   if (copyEmailButton.disabled || visualEditing) return;
+  clearTimeout(copyEmailTimeout);
   copyEmailButton.disabled = true;
   if (copyEmailStatus) copyEmailStatus.hidden = true;
   let copied = false;
@@ -210,6 +212,13 @@ copyEmailButton?.addEventListener("click", async () => {
     copyEmailStatus.dataset.state = copyEmailState;
     copyEmailStatus.hidden = false;
     updateCopyEmailLanguage();
+    if (copied) {
+      copyEmailTimeout = setTimeout(() => {
+        copyEmailStatus.hidden = true;
+        copyEmailStatus.textContent = "";
+        copyEmailState = "";
+      }, 5000);
+    }
   }
 });
 
