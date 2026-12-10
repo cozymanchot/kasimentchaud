@@ -28,7 +28,10 @@ test("pages have a readable heading and their local assets exist", () => {
   for (const { file, html } of pages) {
     const headings = [...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/g)];
     assert.equal(headings.length, 1, `${file}: expected one main heading`);
-    assert.ok(headings[0][1].replace(/<[^>]*>/g, "").trim(), `${file}: empty heading`);
+    assert.ok(
+      headings[0][1].replace(/<[^>]*>/g, "").trim(),
+      `${file}: empty heading`,
+    );
     for (const tag of html.match(/<(?:link|script|img)\b[^>]*>/g) ?? []) {
       const attrs = attributes(tag);
       const asset = attrs.src || attrs.href;
@@ -36,7 +39,8 @@ test("pages have a readable heading and their local assets exist", () => {
       const url = new URL(asset, "https://example.test/" + file);
       const path = "." + url.pathname;
       assert.ok(
-        existsSync(resolve(root, path)) || existsSync(resolve(root, "public", path)),
+        existsSync(resolve(root, path)) ||
+          existsSync(resolve(root, "public", path)),
         `${file}: missing asset ${asset}`,
       );
     }
@@ -54,7 +58,10 @@ test("internal page links and anchors point to existing HTML elements", () => {
       );
       let target = url.pathname;
       if (target.endsWith("/")) target += "index.html";
-      const absolute = resolve(root, "." + target);
+      const projectFile = resolve(root, "." + target);
+      const absolute = existsSync(projectFile)
+        ? projectFile
+        : resolve(root, "public", "." + target);
       assert.ok(existsSync(absolute), `${file}: missing ${href}`);
       if (url.hash) {
         const targetHtml = readFileSync(absolute, "utf8");
