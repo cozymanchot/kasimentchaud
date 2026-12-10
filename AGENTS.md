@@ -5,7 +5,7 @@
 - Use ordinary HTML and descriptive CSS class names. Do not reintroduce React components, templates, or generated page fragments.
 - Shared styles live in styles.css. Shared interaction code lives in site.js. Keep visible copy and markup in the HTML files.
 - Product pages live in past_pieces/<product-id>/index.html. Product cards contain their filter and sort data as HTML data attributes. Keep these attributes consistent with each product page.
-- Ordering uses product enquiry links to the contact page, not a cart or checkout. Do not claim a message was sent without a configured delivery channel.
+- The feedback form is one-way and collects no visitor email address. Orders and conversations use the displayed business email address, copied into the visitor's own mail app. Do not add order-prefill links or visitor Reply-To fields. Do not claim a message was sent without a configured delivery channel.
 - Use the user-provided blanket photographs for the gallery and public/logo-transparent.png for the brand mark (keep public/logo.jpeg as the untouched original). Keep captions factual; do not invent product names, prices, sizes, or availability from a photograph. Older product pages retain their existing SVG artwork.
 - Run npm run check, npm test, and npm run build before publishing source changes.
 - Keep French source text in each HTML page and English translations beside it in data-en attributes. Translate existing copy directly without adding information or rewriting it; update translations when the user requests them. Preserve product and brand names.

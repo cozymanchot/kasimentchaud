@@ -15,7 +15,7 @@ function reply(request, status, data) {
   headers["Content-Type"] = "text/plain; charset=utf-8";
   return new Response(
     data.ok
-      ? "Message reçu / Message received. Merci!"
+      ? "Commentaires reçus / Feedback received. Merci!"
       : `Envoi non confirmé / Sending not confirmed. Contact : ${recipient}`,
     { status, headers },
   );
@@ -49,14 +49,16 @@ async function readForm(request) {
 export default {
   async fetch(request, env, context) {
     const url = new URL(request.url);
-    if (url.pathname !== "/api/contact") return env.ASSETS.fetch(request);
+    if (url.pathname === "/api/contact")
+      return reply(request, 410, { ok: false });
+    if (url.pathname !== "/api/feedback") return env.ASSETS.fetch(request);
     if (request.method !== "POST") {
       return new Response("Method not allowed", {
         status: 405,
         headers: { Allow: "POST" },
       });
     }
-    // Only this site's forms may submit; recipients and sender are fixed server-side.
+    // Only this site's forms may submit. Identity fields are never read or retained.
     const origin = request.headers.get("Origin");
     if (
       origin !== url.origin ||
@@ -80,20 +82,9 @@ export default {
     if (!form) return reply(request, 413, { ok: false });
     const field = (name) =>
       typeof form.get(name) === "string" ? form.get(name).trim() : "";
-    const email = field("email");
-    const subject = field("subject");
+    const subject = "Commentaires du site — Cozy Manchot";
     const message = field("message");
-    if (
-      field("website") ||
-      !/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(email) ||
-      email.length > 254 ||
-      /[\r\n]/.test(email) ||
-      !subject ||
-      subject.length > 160 ||
-      /[\r\n]/.test(subject) ||
-      !message ||
-      message.length > 5000
-    ) {
+    if (field("website") || !message || message.length > 5000) {
       return reply(request, 400, { ok: false });
     }
     if (!env.CONTACT_DB || !env.CONTACT_LIMITER)
@@ -109,11 +100,11 @@ export default {
       )
         ? suppliedId
         : crypto.randomUUID();
-      const submission = { id, email, subject, message };
+      const submission = { id, subject, message };
       const created = await saveSubmission(env.CONTACT_DB, submission);
       if (created) {
         const notification = notifySubmission(env, submission).catch(() =>
-          console.error("Contact notification status update failed"),
+          console.error("Feedback notification status update failed"),
         );
         if (context?.waitUntil) context.waitUntil(notification);
         else await notification;
@@ -122,7 +113,7 @@ export default {
     } catch (error) {
       // Never log message content, email addresses, or provider error messages.
       console.error(
-        "Contact storage failed",
+        "Feedback storage failed",
         typeof error?.code === "string" ? error.code : "UNKNOWN",
       );
       return reply(request, 503, { ok: false });

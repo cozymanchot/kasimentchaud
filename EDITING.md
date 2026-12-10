@@ -50,7 +50,7 @@ After a merge, both editors should save and commit their local work before updat
 
 The header has an FR / EN switch. A saved choice takes priority; otherwise French is always used, regardless of the browser language. Only an explicit FR / EN selection is remembered.
 
-French text stays directly in each HTML page. Its English translation is stored on the same element in `data-en`; translated labels, image descriptions, and metadata use `data-en-aria-label`, `data-en-alt`, and `data-en-content`. Names and product IDs stay unchanged. The contact form also holds both enquiry-message templates. No translation service runs automatically; update translations when requested.
+French text stays directly in each HTML page. Its English translation is stored on the same element in `data-en`; translated labels, image descriptions, and metadata use `data-en-aria-label`, `data-en-alt`, and `data-en-content`. Names and product IDs stay unchanged. The feedback form is one-way and does not ask for a visitor email address. No translation service runs automatically; update translations when requested.
 
 Pinegrow (`pgedit`) and the `?edit` authoring view keep the French source visible and disable the language buttons, preventing a saved preview from replacing it with English. The switch remains visible for layout editing. Visitors’ typed messages are never translated when they switch languages.
 
