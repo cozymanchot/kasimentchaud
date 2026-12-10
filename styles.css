@@ -2149,9 +2149,23 @@ h4 {
 
 .contact-email-actions {
     display: flex;
+    align-items: center;
     flex-wrap: wrap;
     gap: 0.75rem;
     margin-top: 1rem;
+}
+
+.contact-copy-status {
+    flex: 1 1 14rem;
+    font-weight: 600;
+}
+
+.contact-copy-status[data-state="success"] {
+    color: #166534;
+}
+
+.contact-copy-status[data-state="error"] {
+    color: #b91c1c;
 }
 
 .contact-email-options a {

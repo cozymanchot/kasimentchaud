@@ -156,20 +156,62 @@ contactForm?.addEventListener("submit", async (event) => {
     updateContactLanguage();
   }
 });
-document
-  .querySelector("[data-copy-email]")
-  ?.addEventListener("click", async () => {
+const copyEmailButton = document.querySelector("[data-copy-email]");
+const copyEmailStatus = document.querySelector("[data-copy-email-status]");
+let copyEmailState = "";
+function updateCopyEmailLanguage() {
+  if (copyEmailStatus && copyEmailState) {
+    copyEmailStatus.textContent = copyEmailStatus.getAttribute(
+      `data-${copyEmailState}-${language}`,
+    );
+  }
+}
+languageUpdates.push(updateCopyEmailLanguage);
+
+function copyEmailFallback(address) {
+  const previousFocus = document.activeElement;
+  const field = document.createElement("textarea");
+  field.value = address;
+  field.readOnly = true;
+  field.setAttribute("aria-hidden", "true");
+  field.style.position = "fixed";
+  field.style.left = "-9999px";
+  field.style.top = "0";
+  document.body.append(field);
+  try {
+    field.select();
+    field.setSelectionRange(0, address.length);
+    return document.execCommand("copy");
+  } finally {
+    field.remove();
+    previousFocus?.focus({ preventScroll: true });
+  }
+}
+
+copyEmailButton?.addEventListener("click", async () => {
+  if (copyEmailButton.disabled || visualEditing) return;
+  copyEmailButton.disabled = true;
+  if (copyEmailStatus) copyEmailStatus.hidden = true;
+  let copied = false;
+  try {
+    await navigator.clipboard.writeText("cozymanchot@gmail.com");
+    copied = true;
+  } catch {
     try {
-      await navigator.clipboard.writeText("cozymanchot@gmail.com");
-      contactState = "copied";
+      copied = copyEmailFallback("cozymanchot@gmail.com");
     } catch {
-      contactState = "copy-error";
+      // Both browser copy methods failed; leave the visible address selectable.
     }
-    if (contactStatus) {
-      contactStatus.hidden = false;
-      updateContactLanguage();
-    }
-  });
+  } finally {
+    copyEmailButton.disabled = false;
+  }
+  copyEmailState = copied ? "success" : "error";
+  if (copyEmailStatus) {
+    copyEmailStatus.dataset.state = copyEmailState;
+    copyEmailStatus.hidden = false;
+    updateCopyEmailLanguage();
+  }
+});
 
 const shop = document.querySelector("[data-shop]");
 if (shop) {
