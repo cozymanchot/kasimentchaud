@@ -2197,7 +2197,7 @@ h4 {
     margin-top: 3rem;
 }
 
-.christmas-sale { position: relative; isolation: isolate; max-width: 1200px; margin: 2rem auto; padding: 4rem 1.5rem; display: grid; grid-template-columns: 1.15fr 1fr; gap: 3rem; align-items: center; border-radius: 2rem; background: #fff0f3; }
+.christmas-sale { position: relative; isolation: isolate; width: 100%; margin: 2rem 0; padding: 4rem max(1.5rem, calc((100% - 1152px) / 2)); display: grid; grid-template-columns: 1.15fr 1fr; gap: 3rem; align-items: center; background: #fff0f3; }
 .christmas-sale-copy > * + * { margin-top: 1.25rem; }
 .christmas-sale-copy, .christmas-video-frame { position: relative; z-index: 1; }
 .christmas-video-frame { text-align: center; }
@@ -2212,7 +2212,7 @@ h4 {
 .winter-snowflakes span:nth-child(3) { right: 18%; top: 1.5rem; }
 .winter-snowflakes span:nth-child(4) { left: 55%; top: 1.5rem; }
 .winter-snowflakes span:nth-child(5) { right: 35%; top: 1rem; }
-@media (max-width: 760px) { .christmas-sale { grid-template-columns: 1fr; gap: 2rem; margin-inline: .75rem; } }
+@media (max-width: 760px) { .christmas-sale { grid-template-columns: 1fr; gap: 2rem; margin-inline: 0; } }
 
 .christmas-sleigh { position: absolute; top: -35px; left: 50%; transform: translateX(-50%); width: 150px; height: 41px; object-fit: contain; z-index: 3; pointer-events: none; opacity: .7; }
 
@@ -2233,3 +2233,7 @@ h4 {
 .promo-video-next::before { transform: rotate(45deg); }
 .promo-video-previous { left: -32px; }
 .promo-video-previous::before { transform: rotate(-135deg); }
+
+.promo-video-slide { position: relative; }
+.promo-video-start { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); display: grid; place-items: center; width: 76px; height: 76px; border: 2px solid #fff; border-radius: 50%; background: rgba(25, 36, 87, .82); color: #fff; cursor: pointer; box-shadow: 0 2px 16px #0004; }
+.promo-video-start::before { content: ""; width: 0; height: 0; margin-left: 6px; border-top: 14px solid transparent; border-bottom: 14px solid transparent; border-left: 22px solid currentColor; }

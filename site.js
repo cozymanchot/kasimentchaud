@@ -359,6 +359,23 @@ for (const carousel of document.querySelectorAll("[data-video-carousel]")) {
     clearTimeout(autoplayTimers.get(video));
     autoplayTimers.delete(video);
   };
+  videos.forEach((video) => {
+    const slide = video.parentElement;
+    if (!slide) return;
+    const playButton = slide.querySelector(".promo-video-start");
+    const updatePlayButton = () => {
+      playButton.hidden = !video.paused || video.currentTime > 0;
+    };
+    const playImmediately = () => {
+      stopAutoplay(video);
+      video.play().catch(updatePlayButton);
+    };
+    slide.addEventListener("pointerenter", playImmediately);
+    playButton.addEventListener("click", playImmediately);
+    for (const event of ["play", "pause", "timeupdate", "loadedmetadata"])
+      video.addEventListener(event, updatePlayButton);
+    updatePlayButton();
+  });
   const scheduleAutoplay = (video) => {
     stopAutoplay(video);
     if (document.visibilityState !== "visible") return;
