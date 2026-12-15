@@ -46,3 +46,7 @@ Cloudflare docs: [sending bindings](https://developers.cloudflare.com/email-serv
 ## Logo assets
 
 `public/logo.jpeg` is the untouched original. `public/logo-cropped.png` is a tight crop; `public/logo-transparent.png` removes the paper background using deterministic pixel matting and is used throughout the site. Neither derivative uses generative AI. Both contain pixel data only, without inherited metadata. Reproduce with Pillow: `python tools/prepare-logo.py`.
+
+## Search discovery
+
+See [SEO.md](SEO.md) for the metadata, structured data, image sitemap, Search Console setup and French/English topic brainstorm. Keep structured data factual and the sitemap aligned with public navigation pages.
