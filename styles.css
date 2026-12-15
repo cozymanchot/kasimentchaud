@@ -2223,3 +2223,7 @@ h4 {
 .christmas-sale-copy, .christmas-video-frame { position: relative; z-index: 1; }
 .christmas-video-frame { border: 1px solid #668574; border-top: 2px solid #fff; box-shadow: 0 0 0 2px #b87373; background: #fafbf8; }
 .christmas-decoration { font-size: .85rem; letter-spacing: .2rem; opacity: .65; }
+
+.christmas-decoration { display: flex; justify-content: space-between; align-items: center; opacity: .85; }
+.christmas-decoration img { display: block; width: 28px; height: 32px; object-fit: contain; }
+.christmas-decoration img:first-child { width: 32px; }
