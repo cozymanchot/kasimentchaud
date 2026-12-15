@@ -2227,3 +2227,4 @@ h4 {
 .christmas-decoration { display: flex; justify-content: space-between; align-items: center; opacity: .85; }
 .christmas-decoration img { display: block; width: 28px; height: 32px; object-fit: contain; }
 .christmas-decoration img:first-child { width: 32px; }
+.christmas-sale { background: #fff0f3; }
