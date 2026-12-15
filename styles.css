@@ -2215,3 +2215,11 @@ h4 {
 .winter-snowflakes span:nth-child(5) { right: 4%; bottom: 3%; }
 .christmas-video-frame { border-top: 8px solid #fff; }
 @media (max-width: 760px) { .christmas-sale { margin-inline: .75rem; } }
+/* Quiet seasonal accents: keep the existing page palette dominant. */
+.christmas-sale { background: transparent; border-top: 0; }
+.christmas-sale::before { display: none; }
+.winter-snowflakes { z-index: 0; }
+.winter-snowflakes span { font-size: 1rem; opacity: .22; }
+.christmas-sale-copy, .christmas-video-frame { position: relative; z-index: 1; }
+.christmas-video-frame { border: 1px solid #668574; border-top: 2px solid #fff; box-shadow: 0 0 0 2px #b87373; background: #fafbf8; }
+.christmas-decoration { font-size: .85rem; letter-spacing: .2rem; opacity: .65; }
