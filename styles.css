@@ -2215,3 +2215,21 @@ h4 {
 @media (max-width: 760px) { .christmas-sale { grid-template-columns: 1fr; gap: 2rem; margin-inline: .75rem; } }
 
 .christmas-sleigh { position: absolute; top: -35px; left: 50%; transform: translateX(-50%); width: 150px; height: 41px; object-fit: contain; z-index: 3; pointer-events: none; opacity: .7; }
+
+.promo-video-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; width: min(100%, 315px); margin: auto; border: 1px solid #d88ca0; border-radius: .75rem; background: #111; }
+.promo-video-track::-webkit-scrollbar { display: none; }
+.promo-video-slide { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; aspect-ratio: 9 / 16; }
+.promo-video-slide video { width: 100%; height: 100%; margin: 0; border: 0; border-radius: 0; object-fit: contain; }
+.promo-video-dots { display: flex; justify-content: center; gap: .25rem; margin-top: .65rem; }
+.promo-video-dots button { display: grid; place-items: center; width: 32px; height: 32px; border: 0; border-radius: 50%; background: transparent; cursor: pointer; }
+.promo-video-dots button::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #c7a2ad; }
+.promo-video-dots button[aria-pressed="true"]::before { background: var(--foreground); }
+@media (prefers-reduced-motion: reduce) { .promo-video-track { scroll-behavior: auto; } }
+
+.christmas-video-frame[data-video-carousel] { width: min(calc(100% - 56px), 315px); justify-self: center; }
+.promo-video-arrow { position: absolute; top: calc(50% - 26px); width: 28px; height: 44px; display: grid; place-items: center; border: 0; background: transparent; cursor: pointer; color: var(--foreground); }
+.promo-video-arrow::before { content: ""; width: 13px; height: 13px; border-top: 2px solid currentColor; border-right: 2px solid currentColor; }
+.promo-video-next { right: -32px; }
+.promo-video-next::before { transform: rotate(45deg); }
+.promo-video-previous { left: -32px; }
+.promo-video-previous::before { transform: rotate(-135deg); }
