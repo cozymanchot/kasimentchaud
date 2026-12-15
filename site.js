@@ -346,3 +346,57 @@ if (editing) {
     state.hidden = false;
   }
 }
+
+// Native horizontal scrolling remains available without JavaScript.
+for (const carousel of document.querySelectorAll("[data-video-carousel]")) {
+  const track = carousel.querySelector(".promo-video-track");
+  const dots = [...carousel.querySelectorAll("[data-video-dot]")];
+  const videos = [...track.querySelectorAll("video")];
+  const selectVideo = (index) =>
+    track.scrollTo({
+      left: index * track.clientWidth,
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "instant"
+        : "smooth",
+    });
+  const previous = carousel.querySelector("[data-video-previous]");
+  const next = carousel.querySelector("[data-video-next]");
+  previous.addEventListener("click", () => selectVideo(0));
+  next.addEventListener("click", () => selectVideo(1));
+  dots.forEach((dot, index) =>
+    dot.addEventListener("click", () => selectVideo(index)),
+  );
+  track.addEventListener("keydown", (event) => {
+    if (
+      event.target !== track ||
+      !["ArrowLeft", "ArrowRight"].includes(event.key)
+    )
+      return;
+    event.preventDefault();
+    const index = Math.round(track.scrollLeft / track.clientWidth);
+    selectVideo(
+      Math.max(
+        0,
+        Math.min(
+          dots.length - 1,
+          index + (event.key === "ArrowRight" ? 1 : -1),
+        ),
+      ),
+    );
+  });
+  track.addEventListener(
+    "scroll",
+    () => {
+      const index = Math.round(track.scrollLeft / track.clientWidth);
+      previous.hidden = index === 0;
+      next.hidden = index === videos.length - 1;
+      dots.forEach((dot, i) =>
+        dot.setAttribute("aria-pressed", String(i === index)),
+      );
+      videos.forEach((video, i) => {
+        if (i !== index && !video.paused) video.pause();
+      });
+    },
+    { passive: true },
+  );
+}
