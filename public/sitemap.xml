@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url><loc>https://cozymanchot.shop/</loc>
+  </url>
+  <url><loc>https://cozymanchot.shop/past_pieces/</loc>
+    <image:image><image:loc>https://cozymanchot.shop/gallery/couverture-a-rayures.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://cozymanchot.shop/gallery/couverture-beige-et-bleue.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://cozymanchot.shop/gallery/couverture-bleue-a-pois.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://cozymanchot.shop/gallery/couverture-bleue-et-blanche.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://cozymanchot.shop/gallery/couverture-bleue-et-jaune.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://cozymanchot.shop/gallery/couverture-noire-et-blanche.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://cozymanchot.shop/gallery/couverture-patchwork-clair.jpeg</image:loc></image:image>
+  </url>
+  <url><loc>https://cozymanchot.shop/histoire/</loc>
+  </url>
+  <url><loc>https://cozymanchot.shop/contact/</loc>
+  </url>
+</urlset>
