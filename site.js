@@ -352,6 +352,54 @@ for (const carousel of document.querySelectorAll("[data-video-carousel]")) {
   const track = carousel.querySelector(".promo-video-track");
   const dots = [...carousel.querySelectorAll("[data-video-dot]")];
   const videos = [...track.querySelectorAll("video")];
+  // Autoplay only after two continuous seconds of at least half visibility.
+  const visibleVideos = new Set();
+  const autoplayTimers = new Map();
+  const stopAutoplay = (video) => {
+    clearTimeout(autoplayTimers.get(video));
+    autoplayTimers.delete(video);
+  };
+  const scheduleAutoplay = (video) => {
+    stopAutoplay(video);
+    if (document.visibilityState !== "visible") return;
+    autoplayTimers.set(
+      video,
+      setTimeout(() => {
+        autoplayTimers.delete(video);
+        if (!visibleVideos.has(video) || document.visibilityState !== "visible")
+          return;
+        video.play().catch(() => {
+          /* Native controls remain available if blocked. */
+        });
+      }, 2000),
+    );
+  };
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const video = entry.target;
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.5) {
+            visibleVideos.add(video);
+            scheduleAutoplay(video);
+          } else {
+            visibleVideos.delete(video);
+            stopAutoplay(video);
+            video.pause();
+          }
+        }
+      },
+      { threshold: [0, 0.5] },
+    );
+    videos.forEach((video) => observer.observe(video));
+    document.addEventListener("visibilitychange", () => {
+      videos.forEach((video) => {
+        stopAutoplay(video);
+        if (document.hidden) video.pause();
+      });
+      if (!document.hidden) visibleVideos.forEach(scheduleAutoplay);
+    });
+  }
   const selectVideo = (index) =>
     track.scrollTo({
       left: index * track.clientWidth,
